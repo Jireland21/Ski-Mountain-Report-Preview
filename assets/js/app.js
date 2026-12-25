@@ -127,7 +127,7 @@ function loadPrefs() {
   if (tabFrom(q.get('tab'))) state.tab = tabFrom(q.get('tab'));
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
-  if (inWindow(q.get('date'))) state.date = q.get('date');
+
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
   return q.get('from');
 }
@@ -157,8 +157,13 @@ function syncURL() {
   try { history.replaceState(history.state, '', shareURL()); } catch { /* file:// etc. */ }
 }
 
+function planningEnd() {
+  return state.data?.resorts.reduce((end, r) => r.season?.closing > end ? r.season.closing : end,
+    S.addDays(state.today, PLAN_DAYS - 1)) || S.addDays(state.today, PLAN_DAYS - 1);
+}
+
 function inWindow(date) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date >= state.today && date <= S.addDays(state.today, PLAN_DAYS - 1);
+  return /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date >= state.today && date <= planningEnd();
 }
 
 // ---------------------------------------------------------------- derived data
@@ -1088,11 +1093,6 @@ async function pickStart(latlng) {
 // ---------------------------------------------------------------- Planner
 function renderPlanner() {
   const el = $('#tab-planner');
-  const weeks = S.calendarWeeks(state.today, PLAN_DAYS);
-  let wk = weeks.findIndex(w => w.includes(state.date));
-  if (wk < 0) wk = 0;
-  const week = weeks[wk];
-  const days = week.filter(Boolean);
   const date = state.date;
   const ranked = planned(date);
   const tag = dayTag(date);
@@ -1100,20 +1100,21 @@ function renderPlanner() {
 
   el.innerHTML = `<div class="page">
     <div class="page-head">
-      <div><h1 class="serif">Trip Planner</h1><p class="sub">${priorities[priority]} for the next ${PLAN_DAYS} days · ${whereText()}</p></div>
+      <div><h1 class="serif">Trip Planner</h1><p class="sub">${priorities[priority]} · ${whereText()}</p></div>
       <button type="button" class="tool" data-open="options">${icon('sliders')}Ranking</button>
     </div>
     ${priceSegHTML()}
     <div class="uxbar plan-options"><label>Prioritize <select id="priority">${Object.entries(priorities).map(([k,t])=>`<option value="${k}" ${priority===k?'selected':''}>${t}</option>`).join('')}</select></label>
-    <button data-agenda>${agenda?'Calendar':'14-day list'}</button></div>
-    ${agenda?`<div class="agenda">${Array.from({length:PLAN_DAYS},(_,j)=>S.addDays(state.today,j)).map(d=>`<button data-day="${d}" aria-pressed="${d===date}">${S.formatShort(d)} · ${esc(planned(d)[0]?.resort.name||'None scheduled')}</button>`).join('')}</div>`:''}
-    <div class="week-nav" ${agenda?'hidden':''}>
-      <button type="button" class="icon-btn" data-week="${wk - 1}" ${wk === 0 ? 'disabled' : ''} aria-label="Previous week">${icon('back')}</button>
-      <span class="week-label">${S.formatShort(days[0])} – ${S.formatShort(days.at(-1))}</span>
-      <button type="button" class="icon-btn" data-week="${wk + 1}" ${wk >= weeks.length - 1 ? 'disabled' : ''} aria-label="Next week">${icon('chev')}</button>
+    <button data-agenda>${agenda?'Date strip':'14-day list'}</button></div>
+    ${agenda?`<div class="agenda">${Array.from({length:PLAN_DAYS},(_,j)=>S.addDays(date > S.addDays(state.today, PLAN_DAYS - 1) ? date : state.today,j)).filter(inWindow).map(d=>`<button data-day="${d}" aria-pressed="${d===date}">${S.formatShort(d)} · ${esc(planned(d)[0]?.resort.name||'None scheduled')}</button>`).join('')}</div>`:''}
+    <div class="date-nav" ${agenda?'hidden':''}>
+      <button class="tool" data-day="${state.today}">Today</button>
+      <strong id="rail-month"></strong>
+      <button class="icon-btn" data-shift="-1" aria-label="Earlier dates">${icon('back')}</button>
+      <button class="icon-btn" data-shift="1" aria-label="Later dates">${icon('chev')}</button>
     </div>
-    <div ${agenda?'hidden':''} class="week-strip" role="group" aria-label="Days">${week.map(dayCardHTML).join('')}</div>
-    <p ${agenda?'hidden':''} class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means nothing in your range is open.</p>
+    <div ${agenda?'hidden':''} class="date-rail" role="group" aria-label="Ski dates"></div>
+    <p ${agenda?'hidden':''} class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means no scheduled pick. Dates beyond the available season are marked N/A.</p>
     <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${ranked.length} open</span></h2>
     ${!anyInRange ? emptyRange() : ranked.length
       ? `<ol class="picks">${ranked.slice(0, TOP_N).map((c, k) => pickHTML(c, k, date)).join('')}</ol>
@@ -1121,16 +1122,49 @@ function renderPlanner() {
            <ol class="picks" start="${TOP_N + 1}">${ranked.slice(TOP_N).map((c, k) => pickHTML(c, k + TOP_N, date)).join('')}</ol></details>` : ''}`
       : '<p class="empty">Nothing in your range is scheduled to be open that day.</p>'}
   </div>`;
+  if (!agenda) setupDateRail(date);
+}
+
+function setupDateRail(date) {
+  const rail = $('.date-rail');
+  let next = state.today;
+  function appendDays(count) {
+    rail.insertAdjacentHTML('beforeend', S.dateRange(next,count).map(dayCardHTML).join(''));
+    next = S.addDays(next,count);
+  }
+  const offset = Math.round((Date.parse(date)-Date.parse(state.today))/86400000);
+  appendDays(Math.max(28, offset + 18));
+  const selected = rail.querySelector('[aria-pressed=true]');
+  rail.scrollLeft = selected.offsetLeft - (rail.clientWidth - selected.offsetWidth)/2;
+  const back = $('[data-shift="-1"]');
+  function update() {
+    if (rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 400) appendDays(21);
+    const stride = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    const first = rail.children[Math.max(0, Math.round(rail.scrollLeft / stride))];
+    $('#rail-month').textContent = new Date(first.dataset.day+'T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+    back.disabled = rail.scrollLeft < 1;
+  }
+  rail.onscroll = update;
+  for (const button of $$('[data-shift]')) button.onclick = () =>
+    rail.scrollBy({left:Number(button.dataset.shift)*rail.clientWidth*.75,behavior:'smooth'});
+  rail.onkeydown = e => {
+    if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    const target = e.key === 'ArrowRight' ? e.target.nextElementSibling : e.target.previousElementSibling;
+    target?.focus();
+  };
+  update();
 }
 
 function dayCardHTML(date) {
-  if (!date) return '<span class="dcard blank" aria-hidden="true"></span>';
+  const label = S.formatShort(date);
+  if (!inWindow(date)) return `<button class="dcard unavailable" disabled data-day="${date}"><span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">N/A</span></button>`;
   const top = planned(date)[0];
   const price = top ? shortPrice(info(top.resort, date)) || 'Open' : '—';
   const dow = S.dayOfWeek(date);
   return `<button type="button" class="dcard${dow === 0 || dow === 6 ? ' wknd' : ''}" data-day="${date}" aria-pressed="${date === state.date}"
       aria-label="${S.formatDay(date)}: ${top ? `best pick ${esc(top.resort.name)} ${price}` : 'nothing open'}">
-    <span class="dow">${S.dowShort(date)}</span><span class="dnum">${Number(date.slice(8))}</span><span class="dp">${price}</span></button>`;
+    <span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">${price}</span></button>`;
 }
 
 function pickHTML(c, k, date) {
@@ -1662,7 +1696,7 @@ function openSearch(home) {
   $('#max-input').value = state.max ?? '';
   const date = $('#date-input');
   date.min = state.today;
-  date.max = S.addDays(state.today, PLAN_DAYS - 1);
+  date.max = planningEnd();
   date.value = state.date;
   chooseUnit(unit);
   status.textContent = '';
@@ -2091,19 +2125,13 @@ function bindControls() {
     $(`[data-panel="${state.tab}"] [data-prices="${state.prices}"]`)?.focus({ preventScroll: true }); // the switch was redrawn
   });
 
-  // The planner: change week or day.
+  // Select a planner date.
   $('#tab-planner').addEventListener('click', e => {
-    const wk = e.target.closest('[data-week]');
-    if (wk) {
-      const weeks = S.calendarWeeks(state.today, PLAN_DAYS);
-      const week = weeks[Number(wk.dataset.week)];
-      if (!week) return;
-      const dow = (S.dayOfWeek(state.date) + 6) % 7;
-      setDate(week[dow] || week.find(Boolean));
-      return;
-    }
     const day = e.target.closest('[data-day]');
-    if (day) setDate(day.dataset.day);
+    if (day && !day.disabled) {
+      setDate(day.dataset.day);
+      $('.date-rail [aria-pressed=true]')?.focus({preventScroll:true});
+    }
   });
 
   $('#set-start').addEventListener('click', () => { state.picking = !state.picking; updateSetStart(); });
@@ -2143,6 +2171,8 @@ async function init() {
       fetch('data/passes.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     state.data = data;
+    const requested = new URLSearchParams(location.search).get('date');
+    if (inWindow(requested)) state.date = requested;
     state.passes = passes;
     state.resorts = S.attachPrices(data.resorts, prices);
     state.cond = S.attachTotals(cond?.resorts || {}, data.resorts);

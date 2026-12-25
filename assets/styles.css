@@ -986,3 +986,13 @@ body:has(#trip[open]){overflow:hidden}
  #resize-map:after{width:54px}
  #map .mlabel,#map .start-label{display:none}
 }
+
+.date-nav {display:flex;align-items:center;gap:8px;margin:16px 0 6px}
+#rail-month {flex:1;text-align:center}
+.date-nav button:disabled {opacity:.35}
+.date-rail {position:relative;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px 0 10px;scrollbar-color:var(--field) transparent;scrollbar-width:thin}
+.date-rail .dcard {flex:0 0 88px;scroll-snap-align:start}
+.date-rail .dnum {font-size:18px;white-space:nowrap}
+.date-rail .unavailable {opacity:.6;cursor:default}
+.date-rail button:focus-visible {outline-offset:-3px}
+@media(max-width:600px){.date-rail .dcard{flex-basis:76px}.date-rail .dnum{font-size:16px}}
