@@ -879,7 +879,7 @@ function weatherHTML(r) {
 }
 
 // ---------------------------------------------------------------- Mountains: map
-const mapUI = { map: null, layer: null, fittedFor: '', labeled: [] };
+const mapUI = { map: null, layer: null, fittedFor: '', openedAt: '', labeled: [] };
 let leafletLoading = null;
 
 function loadLeaflet() {
@@ -991,7 +991,10 @@ function drawMap(L) {
   mapUI.labeled = labeled.sort((a, b) => a.p - b.p);
 
   const fitKey = links ? `linked to ${state.link}` : `${o?.lat},${o?.lon}|${state.max}|${state.unit}|${date}|${showAllPins}|${JSON.stringify(filters)}`;
-  if (mapUI.fittedFor !== fitKey) {
+  const originKey = o && [o.lat, o.lon].join(',');
+  const firstOpen = o && !isDesktop() && $('#map-toggle').getAttribute('aria-expanded') === 'true'
+    && mapUI.openedAt !== originKey;
+  if (firstOpen || mapUI.fittedFor !== fitKey) {
     // Frame the open mountains in range and the start; fall back to everything in range, then everything.
     const ll = xs => xs.map(x => [x.r.lat, x.r.lon]);
     let pts = ll(items.filter(x => x.inR && x.i.day.status === 'open'));
@@ -1004,7 +1007,19 @@ function drawMap(L) {
     const narrow = map.getSize().x < 600;
     // Linked mountains also stay clear of the legend. That move isn't animated: Leaflet ignores a new view while one is still zooming.
     const pad = links ? { paddingBottomRight: [110, $('#map-legend').offsetHeight + 44], animate: false } : { paddingBottomRight: narrow ? [32, 36] : [110, 40] };
-    if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], maxZoom: 10, ...pad });
+    if (firstOpen) {
+      // Mirror the targets in projected pixels to fit them around the starting pin.
+      const center = L.latLng(o.lat, o.lon);
+      const pivot = map.project(center, 10);
+      const bounds = L.latLngBounds([center]);
+      for (const point of pts) {
+        bounds.extend(point);
+        bounds.extend(map.unproject(pivot.multiplyBy(2).subtract(map.project(point, 10)), 10));
+      }
+      map.stop();
+      map.setView(center, Math.min(10, map.getBoundsZoom(bounds, false, L.point(56, 64))), {animate:false});
+      mapUI.openedAt = originKey;
+    } else if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], maxZoom: 10, ...pad });
     mapUI.fittedFor = fitKey;
   }
   declutterLabels();
@@ -2079,7 +2094,7 @@ function bindControls() {
       state.picking = false;
       updateSetStart();
     }
-    if (expand) { mapUI.fittedFor=''; renderMap(); }
+    if (expand) renderMap();
   });
   $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 
