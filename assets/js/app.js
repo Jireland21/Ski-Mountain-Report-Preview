@@ -144,7 +144,7 @@ function shareURL(includeOrigin = false) {
   if (includeOrigin && state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
-  if (state.tab !== 'mountains') q.set('tab', state.tab);
+  q.set('tab', state.tab);
   if (state.date !== state.today) q.set('date', state.date);
   if (state.prices !== 'full') q.set('prices', state.prices);
   if (!state.mainer) q.set('resident', '0');
@@ -1596,18 +1596,114 @@ function originText() {
 }
 
 function renderSearch() {
-  $$('#quick [data-min]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.min ? state.unit==='minutes' && Number(b.dataset.min)===state.max : !state.max)));
-  $$('#quick [data-day]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day!=='sat' && state.date===S.addDays(state.today,Number(b.dataset.day)))));
-  const active = document.activeElement;
-  const oi = $('#origin-input');
-  if (active !== oi) oi.value = originText();
-  const mi = $('#max-input');
-  if (active !== mi) mi.value = state.max ?? '';
-  $$('#unit-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit)));
-  const di = $('#date-input');
-  di.min = state.today;
-  di.max = S.addDays(state.today, PLAN_DAYS - 1);
-  di.value = state.date;
+  const when = state.date === state.today ? 'Today' : S.formatShort(state.date);
+  const range = state.max ? state.max + (state.unit === 'miles' ? ' mi' : ' min') : 'Any drive';
+  $('#trip-summary').textContent = [originText(), range, when].join(' · ');
+}
+
+// Keep the form separate from committed results until the user applies it.
+function openSearch(home) {
+  const dialog = $('#trip');
+  const form = $('#search');
+  const input = $('#origin-input');
+  const status = $('#trip-error');
+  const def = state.data.defaultOrigin;
+  let unit = state.unit;
+  let located = null;
+  let request = 0;
+  function chooseUnit(value) {
+    unit = value;
+    $$('#unit-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === unit)));
+  }
+  function busy(value) {
+    for (const el of form.elements) el.disabled = value;
+  }
+  dialog.classList.toggle('home', home);
+  $('#cancel-trip').hidden = home;
+  $('#trip-title').textContent = home ? 'Find your mountain' : 'Edit your search';
+  $('.search-btn span').textContent = home ? 'Search mountains' : 'Apply changes';
+  input.value = home && state.origin?.query === def.query ? '' : originText();
+  $('#max-input').value = state.max ?? '';
+  const date = $('#date-input');
+  date.min = state.today;
+  date.max = S.addDays(state.today, PLAN_DAYS - 1);
+  date.value = state.date;
+  chooseUnit(unit);
+  status.textContent = '';
+  busy(false);
+  function dismiss() {
+    request++;
+    dialog.close();
+  }
+  dialog.oncancel = e => { e.preventDefault(); if (!home) dismiss(); };
+  $('#cancel-trip').onclick = dismiss;
+  $$('#unit-seg button').forEach(b => b.onclick = () => chooseUnit(b.dataset.unit));
+  input.oninput = () => { located = null; status.textContent = ''; };
+  $('#locate-btn').onclick = () => {
+    if (!navigator.geolocation) { status.textContent = 'Location unavailable. Enter a ZIP or town.'; return; }
+    const id = ++request;
+    busy(true);
+    status.textContent = 'Finding your location…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      if (id !== request) return;
+      const {latitude:lat, longitude:lon} = pos.coords;
+      located = {lat, lon, label:'My location', query:lat.toFixed(4)+','+lon.toFixed(4)};
+      input.value = located.label;
+      status.textContent = '';
+      busy(false);
+    }, () => {
+      if (id !== request) return;
+      status.textContent = 'Location unavailable. Enter a ZIP or town.';
+      busy(false);
+    }, {timeout:12000, maximumAge:600000});
+  };
+  function apply(origin, all) {
+    dismiss();
+    state.unit = unit;
+    state.max = all ? null : Number($('#max-input').value) || null;
+    state.date = inWindow(date.value) ? date.value : state.today;
+    if (state.date !== state.today) delete filters.now;
+    delete filters.area;
+    if (!all && state.max) { showAllPins = false; $('.all-pins').textContent = 'All pins'; }
+    if (all) {
+      filters = {};
+      showAllPins = true;
+      $('.all-pins').textContent = 'Open only';
+      $('.split').classList.remove('wide');
+      $('[data-wide]').textContent = 'Full map';
+      if (state.link) navClose('link');
+    }
+    if (home || all) state.tab = 'mountains';
+    setOrigin({...origin});
+    showTab(state.tab);
+    $('#list-pane').scrollTop = 0;
+    window.scrollTo(0,0);
+    $('#edit-trip').focus({preventScroll:true});
+  }
+  $('#browse').onclick = () => apply(def, true);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) { status.textContent = 'Enter a starting point or browse all mountains.'; return; }
+    const known = located || (q === originText() || q === state.origin?.query ? state.origin :
+      q === def.query || q === def.label ? def : null);
+    if (known) return apply(known, false);
+    const id = ++request;
+    busy(true);
+    status.textContent = 'Looking up your starting point…';
+    try {
+      const place = await geocode(q);
+      if (id === request) apply({...place, query:q}, false);
+    } catch (err) {
+      if (id !== request) return;
+      busy(false);
+      status.textContent = err.message || 'Try another ZIP or town.';
+      input.focus();
+    }
+  };
+  dialog.showModal();
+  $('#trip-title').focus({preventScroll:true});
+  dialog.scrollTop = 0;
 }
 
 function renderAll() {
@@ -1730,14 +1826,9 @@ function planned(date){
   return [...list].sort((a,b)=>score(a)-score(b));
 }
 function bindExplore(){
-  $('#quick').innerHTML=[30,60,90,120].map(n=>`<button data-min="${n}">${n} min</button>`).join('')+
-    '<button data-min="">Any drive</button><button data-day="0">Today</button><button data-day="1">Tomorrow</button><button data-day="sat">Saturday</button><button data-default>Reset search</button>';
   document.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
-    if('min' in d){state.unit='minutes';state.max=Number(d.min)||null;savePrefs();renderAll();}
-    if('day' in d && b.closest('#quick'))setDate(S.addDays(state.today,d.day==='sat'?(6-new Date(state.today+'T12:00Z').getUTCDay()+7)%7:Number(d.day)));
-    if('default' in d){filters={};state.unit='minutes';state.max=null;state.date=state.today;setOrigin({...state.data.defaultOrigin});}
     if('filter' in d)filterPanel();
     if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; if(state.link)navClose('link'); showTab('mountains');}
     if('reset' in d||'remove' in d){
@@ -1800,24 +1891,7 @@ function bindControls() {
   });
   $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 
-  $('#search').addEventListener('submit', async e => {
-    e.preventDefault();
-    const input = $('#origin-input');
-    input.blur();
-    const q = input.value.trim();
-    const status = $('#origin-status');
-    const def = state.data.defaultOrigin;
-    if (q === originText() || q === state.origin?.query) { renderAll(); return; }
-    if (!q || q === def.query) { setOrigin({ ...def }); return; }
-    status.textContent = 'Looking up…';
-    try {
-      const g = await geocode(q);
-      setOrigin({ ...g, query: q });
-    } catch (err) {
-      status.textContent = err.message || 'Could not find that place.';
-    }
-  });
-
+  $('#edit-trip').onclick = () => openSearch(false);
   // A tap anywhere on a field box goes to its input.
   $$('.field').forEach(f => f.addEventListener('click', e => {
     if (e.target.closest('button, input')) return;
@@ -1825,43 +1899,6 @@ function bindControls() {
     inp.focus();
     if (inp.type === 'date') try { inp.showPicker(); } catch { /* not supported */ }
   }));
-
-  $('#locate-btn').addEventListener('click', () => {
-    const status = $('#origin-status');
-    if (!navigator.geolocation) { status.textContent = 'Location is not available in this browser.'; return; }
-    status.textContent = 'Finding your location…';
-    navigator.geolocation.getCurrentPosition(async pos => {
-      const { latitude: lat, longitude: lon } = pos.coords;
-      const label = await reverseGeocode(lat, lon);
-      setOrigin({ lat, lon, label, query: `${lat.toFixed(4)},${lon.toFixed(4)}` });
-    }, err => { status.textContent = err.code === 1 ? 'Location permission was denied.' : 'Could not get your location.'; },
-    { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
-  });
-
-  let maxTimer = 0;
-  $('#max-input').addEventListener('input', e => {
-    clearTimeout(maxTimer);
-    maxTimer = setTimeout(() => {
-      const v = Math.round(Number(e.target.value));
-      state.max = e.target.value.trim() === '' || !(v > 0) ? null : Math.max(5, v);
-      savePrefs();
-      renderAll();
-    }, 300);
-  });
-
-  $$('#unit-seg button').forEach(b => b.addEventListener('click', () => {
-    const unit = b.dataset.unit;
-    if (unit === state.unit) return;
-    if (state.max != null) {
-      const converted = unit === 'miles' ? state.max / 1.45 : state.max * 1.45;
-      state.max = Math.max(5, Math.round(converted / 5) * 5);
-    }
-    state.unit = unit;
-    savePrefs();
-    renderAll();
-  }));
-
-  $('#date-input').addEventListener('change', e => setDate(e.target.value));
 
   $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $('#sources-btn').addEventListener('click', () => { renderSources(); showSheet('sources'); });
@@ -1950,6 +1987,7 @@ function bindControls() {
 
 // ---------------------------------------------------------------- boot
 async function init() {
+  const home = ![...new URLSearchParams(location.search).keys()].some(k => ['tab','date','max','unit','guide','from','prices','resident'].includes(k));
   const fromParam = loadPrefs();
   loadFavs();
   try {
@@ -1982,6 +2020,11 @@ async function init() {
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
+  if (home) {
+    state.origin ||= {...state.data.defaultOrigin};
+    openSearch(true);
+    return;
+  }
   const def = state.data.defaultOrigin;
   if (fromParam && fromParam !== def.query) {
     const m = COORDS.exec(fromParam);
