@@ -158,8 +158,12 @@ function syncURL() {
 }
 
 function planningEnd() {
-  return state.data?.resorts.reduce((end, r) => r.season?.closing > end ? r.season.closing : end,
-    S.addDays(state.today, PLAN_DAYS - 1)) || S.addDays(state.today, PLAN_DAYS - 1);
+  const year = Number(state.today.slice(0, 4));
+  return (year + (state.today.slice(5, 7) >= '11' ? 1 : 0)) + '-04-30';
+}
+
+function hasPlannerData(date) {
+  return state.resorts.some(r => r.season?.closing >= date);
 }
 
 function inWindow(date) {
@@ -1093,8 +1097,13 @@ async function pickStart(latlng) {
 // ---------------------------------------------------------------- Planner
 function renderPlanner() {
   const el = $('#tab-planner');
+  if (state.today > planningEnd()) {
+    el.innerHTML = '<div class="page"><h1 class="serif">Trip Planner</h1><p>The ski season planner reopens November 1. You can still browse mountains and guides.</p></div>';
+    return;
+  }
   const date = state.date;
   const ranked = planned(date);
+  const available = hasPlannerData(date);
   const tag = dayTag(date);
   const anyInRange = state.resorts.some(inRange);
 
@@ -1106,7 +1115,7 @@ function renderPlanner() {
     ${priceSegHTML()}
     <div class="uxbar plan-options"><label>Prioritize <select id="priority">${Object.entries(priorities).map(([k,t])=>`<option value="${k}" ${priority===k?'selected':''}>${t}</option>`).join('')}</select></label>
     <button data-agenda>${agenda?'Date strip':'14-day list'}</button></div>
-    ${agenda?`<div class="agenda">${Array.from({length:PLAN_DAYS},(_,j)=>S.addDays(date > S.addDays(state.today, PLAN_DAYS - 1) ? date : state.today,j)).filter(inWindow).map(d=>`<button data-day="${d}" aria-pressed="${d===date}">${S.formatShort(d)} · ${esc(planned(d)[0]?.resort.name||'None scheduled')}</button>`).join('')}</div>`:''}
+    ${agenda?`<div class="agenda">${Array.from({length:PLAN_DAYS},(_,j)=>S.addDays(date > S.addDays(state.today, PLAN_DAYS - 1) ? date : state.today,j)).filter(inWindow).map(d=>`<button data-day="${d}" aria-pressed="${d===date}">${S.formatShort(d)} · ${esc(planned(d)[0]?.resort.name||(hasPlannerData(d)?'None scheduled':'Unavailable'))}</button>`).join('')}</div>`:''}
     <div class="date-nav" ${agenda?'hidden':''}>
       <button class="tool" data-day="${state.today}">Today</button>
       <strong id="rail-month"></strong>
@@ -1115,8 +1124,8 @@ function renderPlanner() {
     </div>
     <div ${agenda?'hidden':''} class="date-rail" role="group" aria-label="Ski dates"></div>
     <p ${agenda?'hidden':''} class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means no scheduled pick. Dates beyond the available season are marked N/A.</p>
-    <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${ranked.length} open</span></h2>
-    ${!anyInRange ? emptyRange() : ranked.length
+    <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${available ? ranked.length + ' open' : ''}</span></h2>
+    ${!available ? '<p class="empty">Ski schedules are unavailable for this date.</p>' : !anyInRange ? emptyRange() : ranked.length
       ? `<ol class="picks">${ranked.slice(0, TOP_N).map((c, k) => pickHTML(c, k, date)).join('')}</ol>
          ${ranked.length > TOP_N ? `<details class="more-btn"><summary>Show ${ranked.length - TOP_N} more</summary>
            <ol class="picks" start="${TOP_N + 1}">${ranked.slice(TOP_N).map((c, k) => pickHTML(c, k + TOP_N, date)).join('')}</ol></details>` : ''}`
@@ -1128,7 +1137,10 @@ function renderPlanner() {
 function setupDateRail(date) {
   const rail = $('.date-rail');
   let next = state.today;
+  const end = planningEnd();
   function appendDays(count) {
+    count = Math.min(count, 1 + (Date.parse(end) - Date.parse(next)) / 86400000);
+    if (count <= 0) return;
     rail.insertAdjacentHTML('beforeend', S.dateRange(next,count).map(dayCardHTML).join(''));
     next = S.addDays(next,count);
   }
@@ -1139,8 +1151,9 @@ function setupDateRail(date) {
   const back = $('[data-shift="-1"]');
   function update() {
     if (rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 400) appendDays(21);
-    const stride = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-    const first = rail.children[Math.max(0, Math.round(rail.scrollLeft / stride))];
+    $('[data-shift="1"]').disabled = next > end && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    const stride = rail.children.length > 1 ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : 1;
+    const first = rail.children[Math.max(0, Math.round(rail.scrollLeft / stride))] || rail.lastElementChild;
     $('#rail-month').textContent = new Date(first.dataset.day+'T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
     back.disabled = rail.scrollLeft < 1;
   }
@@ -1158,7 +1171,7 @@ function setupDateRail(date) {
 
 function dayCardHTML(date) {
   const label = S.formatShort(date);
-  if (!inWindow(date)) return `<button class="dcard unavailable" disabled data-day="${date}"><span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">N/A</span></button>`;
+  if (!hasPlannerData(date)) return `<button class="dcard unavailable" aria-pressed="${date===state.date}" data-day="${date}"><span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">N/A</span></button>`;
   const top = planned(date)[0];
   const price = top ? shortPrice(info(top.resort, date)) || 'Open' : '—';
   const dow = S.dayOfWeek(date);
@@ -1696,7 +1709,7 @@ function openSearch(home) {
   $('#max-input').value = state.max ?? '';
   const date = $('#date-input');
   date.min = state.today;
-  date.max = planningEnd();
+  date.max = state.today > planningEnd() ? state.today : planningEnd();
   date.value = state.date;
   chooseUnit(unit);
   status.textContent = '';
@@ -1982,6 +1995,7 @@ function compareTrips(){
     <button class="tool" data-clearcompare>Clear selection</button>`);
 }
 function planned(date){
+  if (!hasPlannerData(date)) return [];
   const list=rankFor(date);
   if(priority==='value')return list;
   const score=c=>({price:c.cheapest?.price,drive:c.drive?.minutes,terrain:state.cond[c.resort.id]?.trailsOpen==null?null:-state.cond[c.resort.id].trailsOpen,
@@ -2149,13 +2163,15 @@ function bindControls() {
   window.addEventListener('popstate', () => { const kind = navStack.pop(); if (kind) hideOverlay(kind); });
 
   // Refresh "today" when the date rolls over or the tab comes back into view.
-  document.addEventListener('visibilitychange', () => {
+  function refreshDay() {
     if (document.visibilityState === 'visible' && S.todayET() !== state.today) {
       state.today = S.todayET();
       if (!inWindow(state.date)) state.date = state.today;
       renderAll();
     }
-  });
+  }
+  document.addEventListener('visibilitychange', refreshDay);
+  setInterval(refreshDay, 60000);
 }
 
 // ---------------------------------------------------------------- boot
