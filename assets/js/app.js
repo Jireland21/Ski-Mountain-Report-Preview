@@ -1,23 +1,18 @@
 import * as S from './schedule.js?v=each1';
 import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=peak1';
-import { hashId } from './art.js';
+import { postcard } from './art.js';
 
 import * as RV from './reviews.js?v=each1';
 import * as PS from './passes.js?v=each1';
 import * as LP from './lift.js?v=lift1';
 import { posterRun, BAR } from './posters.js?v=run1';
-
-// Decorative scenes, not photographs of individual resorts.
-function postcard(id) {
-  return `<span aria-hidden="true" class="scene view-${hashId(id) % 4}"></span>`;
-}
+import * as PL from './planner.js?v=lodge1';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr-preview:prefs:v1';
 const LIFT_KEY = 'smr-preview:lift:v1'; // the last pass screen's color scheme, so the next one differs
 const FAVS_KEY = 'smr-preview:favs:v1'; // favorites stay on this device: never in share links
-const TOP_N = 3;
 const TABS = ['mountains', 'planner', 'reviews', 'deals'];
 const PRICE_MODES = ['full', 'beginner'];
 const DEFAULT_WEIGHTS = { price: 5, trails: 3, extras: 1 };
@@ -25,11 +20,16 @@ const DEFAULT_WEIGHTS = { price: 5, trails: 3, extras: 1 };
 const NOT_OPEN_YET = new Set(['tbd', 'before-season']);
 const NOT_IN_SEASON = new Set([...NOT_OPEN_YET, 'after-season']);
 const METERS_PER_MILE = 1609.344;
+// The drive limits on offer, in the search and on the planner's slider.
+const DRIVE_CHOICES = {
+  minutes: [15, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240],
+  miles: [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200],
+};
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PAPER = '#f0f4fa'; // the site's background, as in styles.css
+const PAPER = '#ecece1'; // the site's background, as in styles.css
 const isDesktop = () => matchMedia('(min-width: 900px)').matches;
 
 // ---------------------------------------------------------------- icons (24px line icons)
@@ -102,6 +102,7 @@ const state = {
   sort: 'best',
   prices: 'full', // which ticket the prices and ranking use: 'full' (adult full day) or 'beginner'
   weights: { ...DEFAULT_WEIGHTS },
+  plan: PL.cleanPlan(), // the planner's choices: difficulty, what counts most, and this visitor's own times
   today: S.todayET(),
   date: S.todayET(), // the ski date the list, map and planner show
   weather: {},
@@ -139,6 +140,7 @@ function loadPrefs() {
     if (PS.AGE_GROUPS.some(([key]) => key === p.passAge)) state.passAge = p.passAge;
     if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
+    state.plan = PL.cleanPlan(p.plan);
     if (p.origin?.lat) state.origin = p.origin;
     if (inWindow(p.date)) state.date = p.date; // a day that has passed starts over at today
   } catch { /* ignore */ }
@@ -157,9 +159,9 @@ function loadPrefs() {
 }
 
 function savePrefs() {
-  const { unit, origin, date, mainer, sort, prices, tab, weights, level, passAge } = state;
+  const { unit, origin, date, mainer, sort, prices, tab, weights, plan, level, passAge } = state;
   const trip = state.borrowed || { unit, max: state.max ?? state.savedMax, origin, date };
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, level, passAge })); } catch { /* ignore */ }
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, plan, level, passAge })); } catch { /* ignore */ }
 }
 
 function shareURL(includeOrigin = false) {
@@ -287,7 +289,7 @@ function priceKindHTML(i, cls) {
 // The switch between adult full-day and beginner-only ticket prices (Mountains and Planner).
 function priceSegHTML() {
   return `<div class="price-seg" role="group" aria-label="Ticket prices to show">
-    ${[['full', 'Adult full day'], ['beginner', 'Budget (beginner)']].map(([v, t]) =>
+    ${[['full', 'Adult full day'], ['beginner', 'Beginner tickets']].map(([v, t]) =>
       `<button type="button" data-prices="${v}" aria-pressed="${state.prices === v}">${t}</button>`).join('')}</div>`;
 }
 
@@ -642,6 +644,7 @@ function drawPassMap(L, all) {
   // On a phone one finger scrolls the page past the map; two fingers or the buttons zoom it, and then one finger moves it.
   const map = L.map(el, { zoomSnap: 0.25, zoomControl: false, scrollWheelZoom: false, dragging: !touch, maxZoom: 13 });
   lift.map = map;
+  addRegionalMap(L, map);
   L.control.zoom({ position: 'topright' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
@@ -748,6 +751,7 @@ function renderMountains() {
 
 function renderList() {
   const el = $('#list-pane');
+  $('[data-saved]').setAttribute('aria-pressed', String(!!filters.saved));
   const date = state.date;
   const pos = new Map(rankFor(date, true).map((c, idx) => [c.resort.id, idx]));
   const rows = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
@@ -775,8 +779,8 @@ function renderList() {
 
   const head = `<div class="list-head">
       <div class="list-title">
-        <h1 class="serif">${filters.saved ? 'Saved mountains' : 'Explore'}</h1>
-        <span class="open-count">${openCount} open ${date === state.today ? 'today' : esc(S.formatDay(date))}</span>
+        <h1 class="serif">${filters.saved ? 'Saved' : 'Explore'}</h1>
+        <span class="open-count">${openCount} of ${rows.filter(x => x.inR).length} scheduled open</span>
         <div class="tools">
           <label class="tool">${icon('sort')}<span class="sr-only">Sort by</span>
             <select id="sort-select">
@@ -813,6 +817,7 @@ function conditionLine(r){
 }
 function rowHTML(r, i, date, far = false) {
   const price = shortPrice(i);
+  const band = PL.priceBand(price && !noBeginnerPrice(i) ? i.shown.opt?.price : null);
   const drive = driveFull(r);
   return `<li><button type="button" class="mrow${state.paneId === r.id ? ' selected' : ''}" data-r="${esc(r.id)}" data-d="${date}">
     <span class="thumb">${postcard(r.id)}</span>
@@ -822,7 +827,7 @@ function rowHTML(r, i, date, far = false) {
       ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
       <span class="mrow-status">${statusChip(r, i.day, date)}${far ? '<span class="chip far">Past max drive</span>' : ''}</span>
     </span>
-    <span class="mrow-side">${price ? `<span class="mrow-price${noBeginnerPrice(i) ? ' alt' : ''}">${price}</span>${priceKindHTML(i, 'mrow-plabel')}` : '<span class="mrow-price none">—</span>'}</span>
+    <span class="mrow-side ${band}">${price ? `<span class="mrow-price${noBeginnerPrice(i) ? ' alt' : ''}">${price}</span>${priceKindHTML(i, 'mrow-plabel')}` : '<span class="mrow-price none">—</span>'}</span>
     ${icon('chev', 'chev')}
   </button>${favBtnHTML(r)}
     <div class="row-tools"><span>${conditionLine(r)}</span><button data-pick="${esc(r.id)}" aria-pressed="${selected.has(r.id)}">${selected.has(r.id)?'✓ Selected':'＋ Compare'}</button></div></li>`;
@@ -878,8 +883,9 @@ function detailHTML(r, date, kind) {
   const i = info(r, date);
   const day = i.day;
   const c = state.cond[r.id];
-  const ranked = rankFor(date);
-  const idx = ranked.findIndex(x => x.resort.id === r.id);
+  const planning = state.tab === 'planner';
+  const ranked = planning ? planDay(date).list : rankFor(date).map(x => x.resort);
+  const idx = ranked.findIndex(x => x.id === r.id);
   const next = day.status !== 'open' ? nextOpen(r, date) : null;
   const ups = upcomingDeals(r, date);
   const t = r.tickets;
@@ -905,12 +911,12 @@ function detailHTML(r, date, kind) {
   const fullPrice = day.status !== 'open' ? '—' : i.fullDay ? priceText(i.fullDay) : i.varies ? 'Varies' : 'Not posted';
 
   return `
-    <div class="banner">${postcard(r.id)}
+    <div class="banner">${postcard(r.id, { wide:true })}
       <button type="button" class="back-btn" data-close="${kind}">${icon('back')}${back}</button>${favToggleHTML(r.id)}</div>
     <div class="article">
       <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
       <p class="sub">${whenTag ? `${whenTag}, ` : ''}${S.formatDay(date)} · ${esc(r.town)}</p>
-      <div class="d-status">${statusChip(r, day, date)}${idx >= 0 ? `<span class="note">#${idx + 1} of ${ranked.length} open in your range${whenTag === 'Today' ? ' today' : ' that day'}</span>` : ''}</div>
+      <div class="d-status">${statusChip(r, day, date)}${idx >= 0 ? `<span class="note">#${idx + 1} of ${ranked.length} ${planning ? 'matches' : 'open in your range'}${whenTag === 'Today' ? ' today' : ' that day'}</span>` : ''}</div>
 
       <div class="metrics">
         <div class="metric">${icon('car')}<span class="k">Drive</span><b>${driveFull(r) || '—'}</b></div>
@@ -1071,9 +1077,12 @@ function updateSetStart() {
 // A small, local geographic reference behind the street tiles, even on poor connections.
 function addRegionalMap(L, map) {
   const pane = map.createPane('region');
+  let removed = false;
+  map.once('unload', () => { removed = true; });
   pane.style.zIndex = '150';
   pane.style.pointerEvents = 'none';
   fetch('assets/region.json').then(res => res.json()).then(({ geometries }) => {
+    if (removed) return;
     L.geoJSON(geometries, {
       pane: 'region', interactive: false,
       style: f => f.geometry.type === 'Polygon'
@@ -1089,7 +1098,7 @@ function addRegionalMap(L, map) {
       L.marker([lat, lon], {pane:'region', interactive:false, keyboard:false,
         icon:L.divIcon({className:'region-label', html:name, iconSize:[84,20]})}).addTo(map);
     }
-    const labels = () => pane.classList.toggle('hide-cities', map.getZoom() < 6);
+    const labels = () => pane.classList.toggle('hide-cities', map.getZoom() < 5.5);
     map.on('zoomend', labels);
     labels();
   }).catch(() => { /* Street tiles and resort markers still work independently. */ });
@@ -1279,108 +1288,188 @@ async function pickStart(latlng) {
   setOrigin({ lat, lon: lng, label, query: `${lat.toFixed(4)},${lng.toFixed(4)}` });
 }
 
-// ---------------------------------------------------------------- Planner
+// ---------------------------------------------------------------- Trip Planner
+// What's showing now: the month, the day opened in place (or null), the mountain picked for it, and which folds are open.
+const cal = { month: '', date: null, picked: '', all: false, why: true, tune: false, limits: [] };
+
+// Everything the planner says about each mountain that's open that day, before this visitor's limits.
+const tripCache = new Map();
+function tripsOn(date) {
+  if (tripCache.has(date)) return tripCache.get(date);
+  const trips = state.resorts.flatMap(r => {
+    const i = info(r, date);
+    if (i.day.status !== 'open') return [];
+    const d = driveOf(r);
+    const c = state.cond[r.id];
+    const g = state.reviews?.[r.id];
+    const why = i.shown.kind === 'beginner' ? 'beginner ticket' : `${S.lateDay(i.day)?.kind.toLowerCase() || 'full-day'} ticket`;
+    return [{
+      id: r.id, name: r.name, short: shortName(r.name),
+      cost: i.shown.opt?.price ?? null, price: shortPrice(i),
+      ticket: [why, NO_BEGINNER[i.shown.why]].filter(Boolean).join(', '),
+      min: d?.minutes ?? null, miles: d ? Math.round(d.miles) : null, approx: !!d?.approx,
+      hours: PL.liftHours(i.day), night: i.night, unsure: S.unconfirmed(i.day), deals: i.deals.map(x => x.title),
+      ratio: S.trailRatio(c), trails: c?.trailsOpen ?? null, trailsTotal: c?.trailsTotal ?? null,
+      ability: g?.ability, best: g?.bestFor || [], mix: g?.mix,
+      directions: state.origin ? directionsUrl(state.origin, r) : '',
+    }];
+  });
+  tripCache.set(date, trips);
+  return trips;
+}
+
+// Until the review guides load there are no difficulty ratings to go by.
+const planNow = () => (Object.keys(state.reviews || {}).length ? state.plan : { ...state.plan, level: '' });
+
+function planDay(date) {
+  const trips = tripsOn(date);
+  return { open: trips.length, list: PL.rankTrips(trips.filter(t => inRange(byId(t.id))), planNow()) };
+}
+
+function limitText() {
+  if (state.max == null) return 'Any distance';
+  return `Up to ${state.unit === 'miles' ? `${state.max} miles` : PL.span(state.max)}`;
+}
+
+function plannerView() {
+  const has = d => inWindow(d) && hasPlannerData(d);
+  const months = PL.monthsBetween(state.today, planningEnd());
+  if (!has(cal.date)) cal.date = null;
+  if (!months.includes(cal.month)) cal.month = (cal.date || state.today).slice(0, 7);
+  const days = new Map();
+  const day = d => days.get(d) || days.set(d, planDay(d)).get(d);
+  const limits = [...new Set([...DRIVE_CHOICES[state.unit], ...(state.max == null ? [] : [state.max])])].sort((a, b) => a - b);
+  return { ...cal, today: state.today, months, has, day, plan: planNow(), prices: state.prices, limits: [...limits, null], limit: state.max, limitText: limitText() };
+}
+
 function renderPlanner() {
   const el = $('#tab-planner');
   if (state.today > planningEnd()) {
     el.innerHTML = '<div class="page"><h1 class="serif">Trip Planner</h1><p>The ski season planner reopens November 1. You can still browse mountains and guides.</p></div>';
     return;
   }
-  const date = state.date;
-  const ranked = planned(date);
-  const available = hasPlannerData(date);
-  const tag = dayTag(date);
-  const anyInRange = state.resorts.some(inRange);
-
-  el.innerHTML = `<div class="page">
-    <div class="page-head">
-      <div><h1 class="serif">Trip Planner</h1><p class="sub">${priorities[priority]} · ${whereText()}</p></div>
-      <button type="button" class="tool" data-open="options">${icon('sliders')}Ranking</button>
-    </div>
-    ${priceSegHTML()}
-    <div class="uxbar plan-options"><label>Prioritize <select id="priority">${Object.entries(priorities).map(([k,t])=>`<option value="${k}" ${priority===k?'selected':''}>${t}</option>`).join('')}</select></label>
-    <button data-agenda>${agenda?'Date strip':'14-day list'}</button></div>
-    ${agenda?`<div class="agenda">${Array.from({length:PLAN_DAYS},(_,j)=>S.addDays(date > S.addDays(state.today, PLAN_DAYS - 1) ? date : state.today,j)).filter(inWindow).map(d=>`<button data-day="${d}" aria-pressed="${d===date}">${S.formatShort(d)} · ${esc(planned(d)[0]?.resort.name||(hasPlannerData(d)?'None scheduled':'Unavailable'))}</button>`).join('')}</div>`:''}
-    <div class="date-nav" ${agenda?'hidden':''}>
-      <button class="tool" data-day="${state.today}">Today</button>
-      <strong id="rail-month"></strong>
-      <button class="icon-btn" data-shift="-1" aria-label="Earlier dates">${icon('back')}</button>
-      <button class="icon-btn" data-shift="1" aria-label="Later dates">${icon('chev')}</button>
-    </div>
-    <div ${agenda?'hidden':''} class="date-rail" role="group" aria-label="Ski dates"></div>
-    <p ${agenda?'hidden':''} class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means no scheduled pick. Dates beyond the available season are marked N/A.</p>
-    <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${available ? ranked.length + ' open' : ''}</span></h2>
-    ${!available ? '<p class="empty">Ski schedules are unavailable for this date.</p>' : !anyInRange ? emptyRange() : ranked.length
-      ? `<ol class="picks">${ranked.slice(0, TOP_N).map((c, k) => pickHTML(c, k, date)).join('')}</ol>
-         ${ranked.length > TOP_N ? `<details class="more-btn"><summary>Show ${ranked.length - TOP_N} more</summary>
-           <ol class="picks" start="${TOP_N + 1}">${ranked.slice(TOP_N).map((c, k) => pickHTML(c, k + TOP_N, date)).join('')}</ol></details>` : ''}`
-      : '<p class="empty">Nothing in your range is scheduled to be open that day.</p>'}
-  </div>`;
-  if (!agenda) setupDateRail(date);
+  const view = plannerView();
+  cal.limits = view.limits;
+  el.innerHTML = PL.plannerHTML(view);
 }
 
-function setupDateRail(date) {
-  const rail = $('.date-rail');
-  let next = state.today;
-  const end = planningEnd();
-  function appendDays(count) {
-    count = Math.min(count, 1 + (Date.parse(end) - Date.parse(next)) / 86400000);
-    if (count <= 0) return;
-    rail.insertAdjacentHTML('beforeend', S.dateRange(next,count).map(dayCardHTML).join(''));
-    next = S.addDays(next,count);
-  }
-  const offset = Math.round((Date.parse(date)-Date.parse(state.today))/86400000);
-  appendDays(Math.max(28, offset + 18));
-  const selected = rail.querySelector('[aria-pressed=true]');
-  rail.scrollLeft = selected.offsetLeft - (rail.clientWidth - selected.offsetWidth)/2;
-  const back = $('[data-shift="-1"]');
-  function update() {
-    if (rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 400) appendDays(21);
-    $('[data-shift="1"]').disabled = next > end && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
-    const stride = rail.children.length > 1 ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : 1;
-    const first = rail.children[Math.max(0, Math.round(rail.scrollLeft / stride))] || rail.lastElementChild;
-    $('#rail-month').textContent = new Date(first.dataset.day+'T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
-    back.disabled = rail.scrollLeft < 1;
-  }
-  rail.onscroll = update;
-  for (const button of $$('[data-shift]')) button.onclick = () =>
-    rail.scrollBy({left:Number(button.dataset.shift)*rail.clientWidth*.75,behavior:'smooth'});
-  rail.onkeydown = e => {
-    if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+/**
+ * Redraws the planner without moving the page under the visitor: `hold` (a selector) stays at the same height on screen.
+ * The control they used keeps the focus, unless `focus` names another.
+ */
+function redrawPlanner({ hold, focus } = {}) {
+  const el = $('#tab-planner');
+  const used = el.contains(document.activeElement) ? document.activeElement : null;
+  const same = used && (used.id ? `#${used.id}` : ['plan', 'v', 'by'].filter(k => k in used.dataset).map(k => `[data-${k}="${used.dataset[k]}"]`).join(''));
+  const before = hold && $(hold, el)?.getBoundingClientRect().top;
+  renderPlanner();
+  const after = hold && $(hold, el)?.getBoundingClientRect().top;
+  if (before != null && after != null) window.scrollBy({ top: after - before, behavior: 'instant' });
+  const next = focus || same;
+  if (next) $(next, el)?.focus({ preventScroll: true });
+}
+
+const dayButton = date => `.cal-grid [data-v="${date}"]`;
+
+function openDay(date) {
+  Object.assign(cal, { date, month: date.slice(0, 7), picked: '', all: false });
+  if (date !== state.today) delete filters.now;
+  state.date = date; // the list, map and details follow along
+  savePrefs();
+  renderSearch();
+  redrawPlanner({ hold: dayButton(date), focus: dayButton(date) });
+  $('.cal-day').classList.add('opening');
+  const top = $(dayButton(date)).getBoundingClientRect().top - 8;
+  window.scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function closeDay() {
+  const button = dayButton(cal.date);
+  cal.date = null;
+  redrawPlanner({ hold: button, focus: button });
+  $(button).scrollIntoView({ block: 'nearest' });
+}
+
+// While someone changes a time: refresh the day bar and the other time boxes, but leave the one they're using alone.
+function refreshTimes() {
+  const t = planDay(cal.date).list;
+  const trip = t.find(x => x.id === cal.picked) || t[0];
+  const box = $('.cal-times');
+  const fresh = document.createElement('div');
+  fresh.innerHTML = PL.timesHTML(trip, state.plan);
+  const parts = '.cal-bar, .cal-sum, .cal-own, .cal-reset';
+  const next = $$(parts, fresh);
+  $$(parts, box).forEach((el, k) => {
+    if (!el.contains(document.activeElement)) el.replaceWith(next[k]);
+    else if (document.activeElement.tagName === 'BUTTON') $('input', el).value = $('input', next[k]).value;
+  });
+}
+
+const PLAN_TAPS = {
+  day: v => (v === cal.date ? closeDay() : openDay(v)),
+  close: closeDay,
+  month: v => { Object.assign(cal, { month: v, date: null }); redrawPlanner({ hold: '.cal-month' }); },
+  pick: v => { cal.picked = v; redrawPlanner({ hold: '.cal-picks' }); },
+  all: () => { cal.all = !cal.all; redrawPlanner({ hold: '.cal-picks' }); },
+  level: v => { state.plan.level = v; cal.picked = ''; redrawPlanner({ hold: '.cal-hard' }); },
+  clear: () => {
+    state.plan.level = '';
+    state.savedMax = state.max ?? state.savedMax; // as with "Browse all mountains", the saved limit is kept for next time
+    state.max = null;
+    renderSearch();
+    redrawPlanner({ focus: dayButton(cal.date) });
+  },
+  bump: (v, by) => { state.plan[v] = PL.gearMinutes(v, (state.plan[v] ?? PL.GEAR[v]) + by); refreshTimes(); },
+  reset: () => { Object.assign(state.plan, { ready: null, pack: null, start: null, stop: null }); $('.cal-owns').focus({ preventScroll: true }); redrawPlanner({ hold: '.cal-times', focus: '.cal-owns' }); },
+};
+
+function bindPlanner() {
+  const el = $('#tab-planner');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-plan]');
+    if (!b) return;
+    PLAN_TAPS[b.dataset.plan](b.dataset.v, Number(b.dataset.by));
+    savePrefs();
+  });
+  el.addEventListener('input', e => {
+    const t = e.target;
+    const { weight, gear } = t.dataset;
+    if (gear) {
+      state.plan[gear] = PL.gearMinutes(gear, t.value.trim() ? parseInt(t.value, 10) : null);
+      refreshTimes();
+    } else if (weight || t.id === 'plan-far') {
+      if (weight) state.plan.weights[weight] = Number(t.value);
+      else {
+        setLimit(cal.limits[t.value]); // the choices as drawn: they stay put while the slider moves
+        renderSearch();
+      }
+      const says = weight ? PL.WEIGHT_WORD[t.value] : limitText();
+      t.setAttribute('aria-valuetext', says);
+      $(`[data-says="${weight || 'far'}"]`, el).textContent = says;
+      $('.cal-grid', el).outerHTML = PL.gridHTML(plannerView());
+    }
+    savePrefs();
+  });
+  el.addEventListener('change', e => {
+    const { gear, time } = e.target.dataset;
+    if (gear) e.target.value = state.plan[gear] ?? '';
+    if (time) {
+      state.plan[time] = e.target.value === '' ? null : Number(e.target.value);
+      refreshTimes();
+    }
+    savePrefs();
+  });
+  el.addEventListener('toggle', e => { const { keep } = e.target.dataset; if (keep) cal[keep] = e.target.open; }, true);
+  el.addEventListener('keydown', e => { // arrow keys move between days
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    const from = e.target.closest('[data-plan="day"]')?.dataset.v;
+    if (!step || !from) return;
     e.preventDefault();
-    const target = e.key === 'ArrowRight' ? e.target.nextElementSibling : e.target.previousElementSibling;
-    target?.focus();
-  };
-  update();
-}
-
-function dayCardHTML(date) {
-  const label = S.formatShort(date);
-  if (!hasPlannerData(date)) return `<button class="dcard unavailable" aria-pressed="${date===state.date}" data-day="${date}"><span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">N/A</span></button>`;
-  const top = planned(date)[0];
-  const price = top ? shortPrice(info(top.resort, date)) || 'Open' : '—';
-  const dow = S.dayOfWeek(date);
-  return `<button type="button" class="dcard${dow === 0 || dow === 6 ? ' wknd' : ''}" data-day="${date}" aria-pressed="${date === state.date}"
-      aria-label="${S.formatDay(date)}: ${top ? `best pick ${esc(top.resort.name)} ${price}` : 'nothing open'}">
-    <span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">${price}</span></button>`;
-}
-
-function pickHTML(c, k, date) {
-  const r = c.resort;
-  const i = info(r, date);
-  // A session name like "Day" says nothing; name the deal behind the price, and any other deals.
-  const what = [...new Set([i.shown.kind === 'beginner' ? i.beginner.label : i.fullDay?.kind === 'deal' ? i.fullDay.label : '', ...i.deals.map(d => d.title)].filter(Boolean))];
-  if (i.night) what.push('night skiing');
-  if (what.length) what[0] = what[0][0].toUpperCase() + what[0].slice(1);
-  const facts = [S.unconfirmed(c.day) ? 'Opening not confirmed' : '', `Hours ${S.hoursText(c.day)}`, driveFull(r), c.ratio != null ? `${Math.round(c.ratio * 100)}% of trails open now` : ''].filter(Boolean);
-  return `<li><button type="button" class="pick${k === 0 ? ' top' : ''}" data-r="${esc(r.id)}" data-d="${date}">
-    <span class="pick-main">
-      <span class="pick-name"><span class="pick-n">${k + 1}</span>${esc(r.name)}${icon('chev')}</span>
-      ${what.length ? `<span class="pick-line">${esc(what.join(' · '))}</span>` : ''}
-      <span class="pick-line">${esc(facts.join(' · '))}</span>
-    </span>
-    <span class="pick-side"><span class="pick-price">${shortPrice(i) || '—'}</span>${state.prices === 'beginner' && shortPrice(i) ? priceKindHTML(i, 'pick-plabel') : ''}${k === 0 ? '<span class="badge">Best pick</span>' : ''}</span>
-  </button><details class="why"><summary>Why this pick?</summary>Priority · ${priorities[priority]}. Value score ${c.score}/100 using your weights for price (${state.weights.price}), open terrain (${state.weights.trails}) and deals or night skiing (${state.weights.extras}). ${i.night?'Night skiing listed.':''} ${state.reviews?.[r.id]?.bestFor.includes('beginner')?'Recommended for beginners.':''}</details></li>`;
+    $(dayButton(S.addDays(from, step)))?.focus();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.tab === 'planner' && cal.date && !document.querySelector('dialog[open]')) closeDay();
+  });
 }
 
 // ---------------------------------------------------------------- Reviews
@@ -1409,6 +1498,21 @@ function nearestFirst() {
   return [...state.resorts].sort((a, b) => driveMin(a) - driveMin(b) || a.name.localeCompare(b.name));
 }
 
+let guideQuery = '';
+function searchGuides() {
+  const q = guideQuery.trim().toLowerCase();
+  let count = 0;
+  for (const li of $$('#review-list .mlist > li')) {
+    li.hidden = !['.mrow-name', '.mrow-town'].some(sel => $(sel, li)?.textContent.toLowerCase().includes(q));
+    if (!li.hidden) count++;
+  }
+  $('#guide-empty').hidden = !q || count > 0;
+  for (const row of $$('.compare tbody tr')) {
+    const r = byId($('[data-g]', row)?.dataset.g);
+    if (r) row.hidden = ![r.name, r.town].some(v => v.toLowerCase().includes(q));
+  }
+}
+
 function renderReviews() {
   const el = $('#tab-reviews');
   if (!state.reviews) {
@@ -1434,13 +1538,14 @@ function renderReviews() {
     <section class="list-pane" id="review-list" aria-label="Review guides">
       <div class="list-head">
         <div class="list-title"><h1 class="serif">Mountain guides</h1></div>
-        <p class="sub">${soon.length ? `${withGuide.length} of ${all.length} mountains so far` : state.max == null ? `All ${all.length} mountains` : `${all.filter(inRange).length} of ${all.length} mountains`} · ${whereText()}</p>
+        <label class="guide-search">${icon('search')}<input id="guide-query" type="search" placeholder="Find a mountain or town" aria-label="Find a mountain or town" value="${esc(guideQuery)}"></label>
         <div class="chips" role="group" aria-label="Best for">
           <span class="chips-label">Best for</span>
           ${[['', 'All'], ...RV.LEVELS.map(l => [l, RV.LEVEL_NAME[l]])].map(([v, t]) =>
             `<button type="button" class="fchip" data-level="${v}" aria-pressed="${state.level === v}">${v ? levelMark(v) : ''}${t}</button>`).join('')}
         </div>
       </div>
+      <p id="guide-empty" class="empty" role="status" hidden>No matching guide. Try another name or skill level.</p>
       ${near.length ? list(near) : empty}
       ${soon.length ? `<details class="fold" data-fold2="soon" ${state.folds2.soon ? 'open' : ''}>
         <summary>Guides coming soon <span class="n">${soon.length}</span></summary>
@@ -1449,6 +1554,8 @@ function renderReviews() {
     </section>
     <section class="guide-pane" id="guide-pane">${desktop ? (state.guideId ? guideHTML(byId(state.guideId), guides[state.guideId], 'gpane') : guideIntroHTML(near)) : ''}</section>
   </div>`;
+  $('#guide-query').oninput = e => { guideQuery = e.target.value; searchGuides(); };
+  if (guideQuery) searchGuides();
 }
 
 function reviewRowHTML(r, g) {
@@ -1530,6 +1637,7 @@ function sortCompare(sort) {
   state.compareSort = sort;
   const shown = nearestFirst().filter(r => inRange(r) && state.reviews[r.id] && RV.matchesLevel(state.reviews[r.id], state.level));
   $('.compare tbody').innerHTML = compareRowsHTML(shown);
+  if (guideQuery) searchGuides();
   $$('.compare [data-csort]').forEach(b => {
     const { aria, title } = compareHead(b.dataset.csort);
     b.closest('th').setAttribute('aria-sort', aria);
@@ -1542,9 +1650,9 @@ function sortCompare(sort) {
 // The desktop pane before a guide is picked: how the guides work, and a side-by-side comparison.
 function guideIntroHTML(shown) {
   return `<div class="guide-intro">
-    <h2 class="serif">Pick a mountain to read its guide</h2>
-    <p>Each guide breaks a mountain down by trails, lifts, skier ability, beginner options, skiers vs. snowboarders and amenities,
-      then sums up what reviewers like and complain about. It's written in our own words from the sources it lists, with no star scores.</p>
+    <div class="guide-cover">${postcard('mountain-guides', { wide:true })}</div>
+    <h2 class="serif">Which mountain suits you?</h2>
+    <p>Compare the terrain below or choose a guide for trail details, amenities and a summary of skier reviews.</p>
     ${shown.length ? `<div class="compare-top"><h3>Quick compare</h3>
       <label class="tool">${icon('sort')}<span>Sort by</span><select id="compare-sort">${compareSortOptions()}</select></label></div>
     <p class="note compare-note" id="compare-note" aria-live="polite">${compareNote()}</p>
@@ -1593,7 +1701,7 @@ function guideHTML(r, g, kind) {
   const back = state.tab === 'reviews' ? 'All guides' : 'Back';
 
   return `
-    <div class="banner">${postcard(r.id)}
+    <div class="banner">${postcard(r.id, { wide:true })}
       ${kind === 'guide' ? `<button type="button" class="back-btn" data-close="guide">${icon('back')}${back}</button>` : ''}${favToggleHTML(r.id)}</div>
     <div class="article guide">
       <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
@@ -1693,6 +1801,7 @@ function openReview(id, button) {
     due = true;
     requestAnimationFrame(() => { due = false; if (run.isConnected) markPoster(run); }); // it may have closed since
   }, { passive: true });
+  for (const type of ['wheel', 'touchstart']) run.addEventListener(type, () => { posterGoal = ''; }, { passive: true });
   markPoster(run);
   $('#review-title').focus({ preventScroll: true });
 }
@@ -1711,10 +1820,17 @@ function markPoster(run) {
   row.scrollLeft = button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2;
 }
 
+let posterGoal = ''; // the poster a jump button is heading for, until the visitor scrolls by hand
 function goToPoster(id) {
   const run = $('#review .run-scroll');
-  const top = $(`[data-poster="${id}"]`, run).getBoundingClientRect().top - run.getBoundingClientRect().top + run.scrollTop;
-  run.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const go = () => {
+    const top = $(`[data-poster="${id}"]`, run).getBoundingClientRect().top - run.getBoundingClientRect().top + run.scrollTop;
+    run.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  posterGoal = id;
+  go();
+  // The first review opened is still loading its fonts, which changes the posters' heights: aim again once they're in.
+  if (document.fonts.status === 'loading') document.fonts.ready.then(() => { if (run.isConnected && posterGoal === id) go(); });
 }
 
 function reviewClosed() {
@@ -1739,7 +1855,7 @@ function renderDeals() {
     for (const r of inR) {
       const i = info(r, date);
       for (const d of i.allDeals) items.push({ r, d });
-      for (const s of i.day.sessions.filter(s => s.night)) nights.push(`${esc(r.name)} ${s.name.toLowerCase().includes('twilight') ? 'twilight ' : ''}${S.fmtSpan(s.start, s.end)}`);
+      for (const s of i.day.sessions.filter(s => s.night)) nights.push(`<button type="button" data-r="${esc(r.id)}" data-d="${date}">${esc(r.name)}</button> ${s.name.toLowerCase().includes('twilight') ? 'twilight ' : ''}${S.fmtSpan(s.start, s.end)}`);
     }
     return { date, items, nights };
   }).filter(g => g.items.length || g.nights.length);
@@ -1747,17 +1863,21 @@ function renderDeals() {
   const tba = inR.flatMap(r => (r.deals || []).filter(d => (d.tba || d.type === 'info') && !S.dealEnded(d, state.today)).map(d => ({ r, d })));
 
   el.innerHTML = `<div class="page">
-    <div class="page-head"><div><h1 class="serif">Deals &amp; night skiing</h1>
-      <p class="sub">Next ${PLAN_DAYS} days · ${whereText()}${state.mainer ? '' : ' · Maine-resident deals are dimmed (turn them on in Options)'}</p></div></div>
+    <div class="page-head">${PL.calendarArt('02')}<div class="cal-wire"></div><div class="deals-title"><h1 class="serif">Deals &amp; night skiing</h1>
+      <p class="sub">Next ${PLAN_DAYS} days · ${esc(limitText())}${state.mainer ? '' : ' · Maine-resident deals are dimmed (turn them on in Settings)'}</p></div></div>
+    ${groups.length ? `<nav class="deal-index" aria-label="Jump to a date">${groups.map(g =>
+      `<button type="button" data-offer="${g.date}">${g.date === state.today ? 'Today' : S.formatShort(g.date)}</button>`).join('')}
+      ${tba.length ? '<button type="button" data-offer="ongoing">Ongoing</button>' : ''}</nav>` : ''}
     ${groups.length ? groups.map(g => `
-      <section class="card deal-day">
-        <h2>${S.formatDay(g.date)}${g.date === state.today ? ' · Today' : ''}</h2>
+      <section class="card deal-day" tabindex="-1" id="offer-${g.date}">
+        <header><h2>${S.formatDay(g.date)}${g.date === state.today ? ' · Today' : ''}</h2>
+          ${inWindow(g.date) && hasPlannerData(g.date) ? `<button type="button" class="tool" data-trip-day="${g.date}">${icon('calendar')}Plan this day</button>` : ''}</header>
         <ul class="deal-list">
-          ${g.items.map(({ r, d }) => dealItem(d, `<span class="who">${esc(r.name)}</span> `)).join('')}
-          ${g.nights.length ? `<li class="deal-item night"><b>Night skiing</b>${g.nights.join(' · ')}</li>` : ''}
+          ${g.items.map(({ r, d }) => dealItem(d, `<button type="button" class="who" data-r="${esc(r.id)}" data-d="${g.date}">${esc(r.name)} ›</button> `)).join('')}
+          ${g.nights.length ? `<li class="deal-item night"><b>Night skiing</b>${g.nights.join('<br>')}</li>` : ''}
         </ul>
       </section>`).join('') : '<p class="empty">No dated deals in the next two weeks within your range.</p>'}
-    ${tba.length ? `<section class="card deal-day"><h2>Ongoing &amp; dates to be announced</h2>
+    ${tba.length ? `<section class="card deal-day" tabindex="-1" id="offer-ongoing"><h2>Ongoing &amp; dates to be announced</h2>
       <ul class="deal-list">${tba.map(({ r, d }) => dealItem(d, `<span class="who">${esc(r.name)}</span> `)).join('')}</ul></section>` : ''}
   </div>`;
 }
@@ -1776,7 +1896,7 @@ function openOptions() {
         <input type="checkbox" id="resident" ${state.mainer ? 'checked' : ''}></label>
       <div>
         <h3>Ranking</h3>
-        <p class="note">How much each one counts when picking the best mountains for a day (0 = ignore, 5 = most).</p>
+        <p class="note">How much each one counts in Explore's Best value order (0 = ignore, 5 = most). The Trip Planner has its own, under What counts most.</p>
         <div class="weights">
           ${weightRow('price', 'Cheapest price', w.price)}
           ${weightRow('trails', 'Trails open %', w.trails)}
@@ -1852,7 +1972,7 @@ function renderSources() {
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Regional map</b> Simplified outlines from Natural Earth (world-atlas) and U.S. Census Bureau (us-atlas) provide context when street tiles are unavailable.</p>
-      <p><b>Artwork</b> Ski scenes are AI-generated illustrations. They do not show specific resorts or current conditions.</p>
+      <p><b>Artwork</b> The cover is an AI-generated ski poster. All illustrations are decorative and do not show actual resort conditions.</p>
       <p><b>Town suggestions</b> use approximate ZIP centers for New England and New York from <a href="https://www.npmjs.com/package/zipcodes">zipcodes 8.0.0</a>, extracted December 25, 2026. Postal names may differ from municipal names. <a href="data/zipcodes-license.txt">License</a></p>
       <p><b>Season passes</b> are checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}.
         Each price says who pays it. A discount for another mountain's passholders may only run one way. Multi-day ticket packs, cross-country-only passes and summer passes are left out.</p>
@@ -1896,6 +2016,18 @@ async function nameSavedStart() {
   renderSearch();
 }
 
+// A drive limit of the visitor's own, from the search or the planner's slider. The map goes back to the pins inside it.
+function setLimit(max) {
+  state.max = max;
+  state.savedMax = null;
+  if (max) { showAllPins = false; $('.all-pins').textContent = 'All pins'; }
+}
+
+// A ski date chosen in the search, or sent in a shared link, is the day the planner opens on.
+function planFromDate() {
+  Object.assign(cal, { month: state.date.slice(0, 7), date: state.date === state.today ? null : state.date, picked: '', all: false });
+}
+
 // Keep the form separate from committed results until the user applies it.
 let towns = [], refreshTowns;
 fetch('data/towns.json').then(r => r.json()).then(rows => {
@@ -1915,8 +2047,7 @@ function openSearch(home, remembered = true) {
   const options = $('#drive-options');
   const drive = limit.closest('.drive');
   function updateOptions(custom) {
-    const values = unit === 'minutes' ? [15,30,45,60,75,90,105,120,150,180,210,240] :
-      [5,10,15,20,25,30,40,50,60,75,100,125,150,200];
+    const values = DRIVE_CHOICES[unit];
     options.replaceChildren(new Option('No limit', ''),
       ...values.map(n => new Option(n + ' ' + unit, String(n))),
       new Option('Enter custom ' + unit, 'custom'));
@@ -1948,7 +2079,7 @@ function openSearch(home, remembered = true) {
   }
   dialog.classList.toggle('home', home);
   $('#cancel-trip').hidden = home;
-  $('#trip-title').innerHTML = home ? 'Find your<br>mountain<span>.</span>' : 'Edit your search';
+  $('#trip-title').innerHTML = home ? 'Find your <br>mountain<span>.</span>' : 'Edit your search';
   $('.search-btn span').textContent = home ? 'Search mountains' : 'Apply changes';
   input.value = remembered ? originText() : ''; // a first-time visitor starts with an empty box
   $('#max-input').value = state.max ?? '';
@@ -2062,13 +2193,11 @@ function openSearch(home, remembered = true) {
     } else {
       state.borrowed = null; // a search of their own replaces what a shared link brought
       state.unit = unit;
-      state.savedMax = null;
-      state.max = Number($('#max-input').value) || null;
+      setLimit(Number($('#max-input').value) || null);
     }
     state.date = inWindow(date.value) ? date.value : state.today;
     if (state.date !== state.today) delete filters.now;
     delete filters.area;
-    if (!all && state.max) { showAllPins = false; $('.all-pins').textContent = 'All pins'; }
     if (all) {
       filters = {};
       showAllPins = true;
@@ -2076,6 +2205,7 @@ function openSearch(home, remembered = true) {
       $('.split').classList.remove('wide');
       $('[data-wide]').textContent = 'Full map';
     }
+    planFromDate();
     if (home || all) state.tab = 'mountains';
     setOrigin({...origin});
     showTab(state.tab);
@@ -2139,7 +2269,9 @@ function openSearch(home, remembered = true) {
 
 function renderAll() {
   rankCache.clear();
+  tripCache.clear();
   renderSearch();
+  $('[data-saved]').setAttribute('aria-pressed', String(state.tab === 'mountains' && !!filters.saved));
   if (state.tab === 'mountains') renderMountains();
   if (state.tab === 'planner') renderPlanner();
   if (state.tab === 'reviews') renderReviews();
@@ -2152,13 +2284,6 @@ function showTab(tab) {
   document.body.dataset.tab = tab;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== tab; });
-  savePrefs();
-  renderAll();
-}
-
-function setDate(date) {
-  if(date!==state.today)delete filters.now;
-  state.date = inWindow(date) ? date : state.today;
   savePrefs();
   renderAll();
 }
@@ -2189,13 +2314,12 @@ async function setOrigin(origin, { quiet = false } = {}) {
 
 // Explore controls are session-only. Ranking preferences and stars keep their existing storage.
 let showAllPins=false;
-let filters = {}, bounds = null, priority = 'value', agenda = false;
+let filters = {}, bounds = null;
 const selected = new Set();
 const flags = {open:'Open on ski date', now:'Open now', night:'Night skiing', deals:'Ticket deals', saved:'Saved only',
   beginner:'Beginner', intermediate:'Intermediate', advanced:'Advanced', rentals:'Rentals', lessons:'Lessons',
   food:'Food', childcare:'Childcare', lodging:'Lodging', area:'Map area'};
 const limits = {price:'Max ticket $', trails:'Min open trails', lifts:'Min open lifts'};
-const priorities = {value:'Best value',price:'Lowest price',drive:'Shortest drive',terrain:'Most open trails',beginner:'Beginner friendly',night:'Night skiing'};
 function matches({r,i,inR}) {
   if (!inR && !isFav(r.id)) return false; // past the drive limit only favorites show
   const g=state.reviews?.[r.id], c=state.cond[r.id];
@@ -2223,6 +2347,7 @@ function panel(title,html) {
 }
 function filterPanel(){
   panel('Filter mountains',`<form id="refine">
+    <p class="ticket-key"><b>Ticket colors</b> ${PL.priceKey}</p>
     ${[['When & where','open now night deals saved'],['Best for','beginner intermediate advanced'],['Amenities','rentals lessons food childcare lodging']].map(([name,keys])=>
       `<fieldset><legend>${name}</legend>${keys.split(' ').map(k=>`<label><input type="checkbox" name="${k}" ${filters[k]?'checked':''} ${k==='now'&&state.date!==state.today?'disabled':''}>${flags[k]}</label>`).join('')}</fieldset>`).join('')}
     <div class="numbers">${Object.entries(limits).map(([k,t])=>`<label>${t}<input type="number" min="0" name="${k}" value="${filters[k]??''}"></label>`).join('')}</div>
@@ -2252,14 +2377,6 @@ function compareTrips(){
     <p class="note">— Unavailable. Terrain reflects the latest report, even for future dates. + indicates a starting price.</p>
     <button class="tool" data-clearcompare>Clear selection</button>`);
 }
-function planned(date){
-  if (!hasPlannerData(date)) return [];
-  const list=rankFor(date);
-  if(priority==='value')return list;
-  const score=c=>({price:c.cheapest?.price,drive:c.drive?.minutes,terrain:state.cond[c.resort.id]?.trailsOpen==null?null:-state.cond[c.resort.id].trailsOpen,
-    beginner:state.reviews?.[c.resort.id]?.bestFor.includes('beginner')?0:1,night:S.hasNight(c.day)?0:1})[priority]??Infinity;
-  return [...list].sort((a,b)=>score(a)-score(b));
-}
 function toTop() {
   $('#list-pane').scrollTop = 0;
   window.scrollTo(0, 0);
@@ -2268,8 +2385,18 @@ function bindExplore(){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
+    if (d.tripDay) {
+      showTab('planner');
+      openDay(d.tripDay);
+    }
+    if ('offer' in d) {
+      const target = document.getElementById('offer-' + d.offer);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+      b.parentElement.scrollLeft += b.getBoundingClientRect().left - b.parentElement.getBoundingClientRect().left - 12;
+    }
     if('filter' in d)filterPanel();
-    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; showTab('mountains'); toTop();}
+    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters=state.tab==='mountains' && filters.saved ? {} : {saved:true}; showTab('mountains'); toTop();}
     if('reset' in d||'remove' in d){
       if('reset' in d)filters={};else delete filters[d.remove];
       $('#extras').close();renderMountains();
@@ -2285,7 +2412,6 @@ function bindExplore(){
     }
     if('compare' in d)compareTrips();
     if('clearcompare' in d){selected.clear();$('#extras').close();$('#tray').hidden=true;renderList();}
-    if('agenda' in d){agenda=!agenda;renderPlanner();}
     if ('recenter' in d && mapUI.map && state.origin) {
       const { lat, lon } = state.origin;
       const map = mapUI.map;
@@ -2298,7 +2424,6 @@ function bindExplore(){
     if('area' in d && mapUI.map){bounds=mapUI.map.getBounds();filters.area=true;renderMountains();}
     if('wide' in d){$('.split').classList.toggle('wide');b.textContent=$('.split').classList.contains('wide')?'Show list':'Full map';mapUI.map?.invalidateSize();}
   });
-  $('#tab-planner').addEventListener('change',e=>{if(e.target.id==='priority'){priority=e.target.value;renderPlanner();}});
   const pane=$('#mountain-map');
   const allPins=document.createElement('button');
   allPins.className='tool all-pins';
@@ -2387,7 +2512,7 @@ function bindControls() {
     if (go) { goToPoster(go.dataset.go); return; }
     const jump = e.target.closest('[data-jump]');
     if (jump) { scrollGuideTo(jump.dataset.jump); return; }
-    const t = e.target.closest('.mrow[data-r], .pick[data-r], .fav-link[data-r], .to-detail[data-r]');
+    const t = e.target.closest('.mrow[data-r], .fav-link[data-r], .to-detail[data-r], .deal-item [data-r]');
     if (t) openDetail(t.dataset.r, t.dataset.d);
   });
 
@@ -2411,14 +2536,7 @@ function bindControls() {
     $(`[data-panel="${state.tab}"] [data-prices="${state.prices}"]`)?.focus({ preventScroll: true }); // the switch was redrawn
   });
 
-  // Select a planner date.
-  $('#tab-planner').addEventListener('click', e => {
-    const day = e.target.closest('[data-day]');
-    if (day && !day.disabled) {
-      setDate(day.dataset.day);
-      $('.date-rail [aria-pressed=true]')?.focus({preventScroll:true});
-    }
-  });
+  bindPlanner();
 
   $('#set-start').addEventListener('click', () => { state.picking = !state.picking; updateSetStart(); });
 
@@ -2477,11 +2595,13 @@ async function init() {
   }
 
   bindControls();
+  planFromDate();
   loadReviews().then(() => {
     $$('[data-review]').forEach(el => { el.outerHTML = reviewHTML(byId(el.dataset.review)); });
     if (state.guideId && !state.reviews[state.guideId]) state.guideId = null;
     if (state.tab === 'reviews') renderReviews();
-    if (state.tab === 'planner') renderPlanner();
+    tripCache.clear(); // the planner's trips include each guide's ratings
+    if (state.tab === 'planner') redrawPlanner();
     if (state.tab === 'mountains' && Object.keys(filters).length) renderMountains();
     if (state.guideId && !(state.tab === 'reviews' && isDesktop())) openGuide(state.guideId);
   });

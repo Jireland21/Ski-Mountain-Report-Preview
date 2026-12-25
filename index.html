@@ -6,20 +6,20 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Preview · Ski Mountain Report: Maine &amp; eastern NH</title>
   <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
-  <meta name="theme-color" content="#071935">
-  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/bc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=peak1">
-  <link rel="stylesheet" href="assets/summit.css?v=peak1">
-  <script type="module" src="assets/js/app.js?v=peak1"></script>
+  <meta name="theme-color" content="#103d39">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/icon.svg?v=lodge1" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=lodge1">
+  <link rel="stylesheet" href="assets/lodge.css?v=lodge1">
+  <script type="module" src="assets/js/app.js?v=lodge1"></script>
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="./">
-<svg class="logo" viewBox="0 0 60 38" aria-hidden="true"><path fill="currentColor" d="M0 35 23 2h10L10 35zm15 0L38 2h10L25 35zm16 0 13-19 14 19H47l-3-5-3 5z"/></svg><span class="brand-name">Ski Mountain Report</span>
+<svg class="logo" viewBox="0 0 62 44" aria-hidden="true"><circle fill="#ffaf43" cx="43" cy="14" r="11"/><path fill="#fff7e5" d="M1 39 23 5 36 25 42 17 61 39Z"/><path fill="#103d39" d="M8 39 19 22 23 25 28 21 40 39Zm24-11 7 11h15L43 25l-3 5-2-1-2 4Z"/><path fill="#ee663e" d="M3 37h56l2 3H1Z"/></svg><span class="brand-name">Ski Mountain Report</span>
     </a>
-    <span class="region"><i data-icon="map"></i>Maine &amp; eastern NH</span>
+    <span class="region">Preview</span>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Explore</button>
       <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Trip Planner</button>
@@ -27,17 +27,18 @@
       <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals"><i data-icon="tag"></i>Deals</button>
     </nav>
     <button class="tool saved" data-saved><i data-icon="star"></i>Saved</button>
-    <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Data &amp; Sources</button>
+    <button type="button" class="sources-pill" id="sources-btn" aria-label="Data and sources"><i data-icon="info"></i>Sources</button>
   </header>
 
   <button id="edit-trip" type="button"><i data-icon="pin"></i><span id="trip-summary"></span><b>Edit search</b></button>
   <p id="origin-status" class="status" role="status"></p>
   <dialog id="trip" aria-labelledby="trip-title">
     <div class="trip-wrap">
+    <div class="trip-top"><svg class="logo" viewBox="0 0 62 44" aria-hidden="true"><circle fill="#ffaf43" cx="43" cy="14" r="11"/><path fill="#fff7e5" d="M1 39 23 5 36 25 42 17 61 39Z"/><path fill="#103d39" d="M8 39 19 22 23 25 28 21 40 39Zm24-11 7 11h15L43 25l-3 5-2-1-2 4Z"/><path fill="#ee663e" d="M3 37h56l2 3H1Z"/></svg><span class="brand-name">Ski Mountain Report</span><small>Preview</small></div>
     <div class="trip-card">
-    <div class="trip-top"><svg class="logo" viewBox="0 0 60 38" aria-hidden="true"><path fill="currentColor" d="M0 35 23 2h10L10 35zm15 0L38 2h10L25 35zm16 0 13-19 14 19H47l-3-5-3 5z"/></svg><span class="brand-name">Ski Mountain Report</span><small>Preview</small><button type="button" id="cancel-trip">Cancel</button></div>
+    <button type="button" id="cancel-trip">Cancel</button>
     <div class="hero-copy">
-    <p id="coverage"><i data-icon="pin"></i>Maine &amp; Eastern New Hampshire</p>
+    <p id="coverage"><i data-icon="pin"></i>Maine &amp; Eastern NH</p>
     <h1 id="trip-title" tabindex="-1">Find your mountain</h1>
     </div>
   <form id="search" class="search" autocomplete="off">
