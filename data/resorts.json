@@ -1,0 +1,5987 @@
+{
+  "region": "Maine & eastern New Hampshire",
+  "defaultOrigin": {
+    "query": "04210",
+    "label": "Auburn, ME 04210",
+    "lat": 44.0911,
+    "lon": -70.2441
+  },
+  "notes": [
+    "Prices, hours and deals are researched by hand from each resort's own website and stamped with the date they were checked.",
+    "priceVaries: true means the resort prices that day by date; priceFloor is its lowest 'from' price, shown but never used for ranking. data/prices.json holds each date's store price where we have it, and replaces these.",
+    "Schedule rules are applied in order: a later matching rule replaces earlier ones for that date, unless it has add: true (then its sessions are added).",
+    "Dates may be single days (YYYY-MM-DD) or ranges (YYYY-MM-DD..YYYY-MM-DD). Days of week: 0 = Sunday ... 6 = Saturday."
+  ],
+  "resorts": [
+    {
+      "id": "lost-valley",
+      "name": "Lost Valley",
+      "town": "Auburn, ME",
+      "state": "ME",
+      "lat": 44.136224,
+      "lon": -70.282442,
+      "snocountryId": "207003",
+      "nws": {
+        "office": "GYX",
+        "x": 67,
+        "y": 79
+      },
+      "driveFromDefault": {
+        "minutes": 7,
+        "miles": 3
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.lostvalleyski.com/",
+        "report": "https://www.lostvalleyski.com/trails-conditions/",
+        "tickets": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+        "hours": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+        "map": "https://www.lostvalleyski.com/the-mountain/"
+      },
+      "season": {
+        "opening": "2026-12-21",
+        "openingNote": "Opened Dec 21",
+        "closing": "2027-03-28"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 79,
+          "label": "Weekend/holiday all-day, age 13+"
+        },
+        "online": {
+          "price": 79,
+          "label": "Same posted rates online"
+        },
+        "other": "Weeknights (3–8 PM) $49 Wed/Thu, $50 Fri (3–9 PM). Morning $55 / afternoon $59 on weekends. Military, college students and seniors 65+ pay $44 on weekends, vacations and weeknights (not on the $25 L.L.Bean nights). Buy four private lessons and get one free",
+        "beginner": {
+          "name": "Cub Carpet ticket",
+          "price": 10,
+          "covers": "the Cub Carpet learning area",
+          "note": "All ages. You can upgrade to a full ticket the same day by paying the difference",
+          "source": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$120 for a 2-hour group lesson with a day ticket (ages 7+); rentals extra. Register by 4 PM the day before",
+          "url": "https://www.lostvalleyski.com/lessons/"
+        },
+        "source": "https://www.lostvalleyski.com/lift_ticket_season_pass/"
+      },
+      "schedule": [
+        {
+          "dates": [
+            "2026-12-21..2026-12-23"
+          ],
+          "label": "Early season",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 30,
+              "priceNote": "Early-season rate, all ages"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24",
+            "2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed for Christmas"
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03"
+          ],
+          "label": "Christmas break",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 79,
+              "priceNote": "All-day 13+ · Morning (9–1) $55 · Afternoon (12–4) $59"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-04..2027-03-28"
+          ],
+          "days": [
+            1,
+            2
+          ],
+          "label": "Regular season",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "20:00",
+              "night": true,
+              "price": null,
+              "priceNote": "$25 with L.L.Bean through Mar 8; check site after"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-04..2027-03-28"
+          ],
+          "days": [
+            3,
+            4
+          ],
+          "label": "Regular season",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "20:00",
+              "night": true,
+              "price": 49,
+              "priceNote": "All ages, 3–8 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-04..2027-03-28"
+          ],
+          "days": [
+            5
+          ],
+          "label": "Regular season",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "21:00",
+              "night": true,
+              "price": 50,
+              "priceNote": "Age 13+, 3–9 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-04..2027-03-28"
+          ],
+          "days": [
+            0,
+            6
+          ],
+          "label": "Regular season",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 79,
+              "priceNote": "All-day 13+ · Morning (9–1) $55 · Afternoon (12–4) $59"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-18"
+          ],
+          "label": "MLK Day",
+          "sessions": [
+            {
+              "name": "Day & night",
+              "start": "09:00",
+              "end": "20:00",
+              "night": true,
+              "price": 79,
+              "priceNote": "Special MLK Day hours"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "February vacation",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 79,
+              "priceNote": "All-day 13+"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "lv-llbean",
+          "type": "llbean",
+          "title": "L.L.Bean Mondays & Tuesdays",
+          "summary": "$25 lift tickets, all ages, 3–8 PM.",
+          "price": 25,
+          "audience": "all",
+          "dates": [
+            "2027-01-04..2027-03-08"
+          ],
+          "days": [
+            1,
+            2
+          ],
+          "exclude": [
+            "2027-01-18",
+            "2027-02-16"
+          ],
+          "url": "https://www.lostvalleyski.com/lift_ticket_season_pass/"
+        },
+        {
+          "id": "lv-early",
+          "type": "special",
+          "title": "Early-season $30 tickets",
+          "summary": "$30 all-day tickets for all ages while early-season terrain is open.",
+          "price": 30,
+          "audience": "all",
+          "dates": [
+            "2026-12-21..2026-12-23"
+          ],
+          "url": "https://www.lostvalleyski.com/lift_ticket_season_pass/"
+        }
+      ]
+    },
+    {
+      "id": "mt-abram",
+      "name": "Mt. Abram",
+      "town": "Greenwood, ME",
+      "state": "ME",
+      "lat": 44.375548,
+      "lon": -70.710148,
+      "snocountryId": "207004",
+      "nws": {
+        "office": "GYX",
+        "x": 51,
+        "y": 88
+      },
+      "driveFromDefault": {
+        "minutes": 51,
+        "miles": 38
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.mtabram.com/",
+        "report": "https://www.mtabram.com/winter/mountain-report/",
+        "tickets": "https://www.mtabram.com/lift-tickets/",
+        "hours": "https://www.mtabram.com/winter/hours-info/",
+        "map": "https://www.mtabram.com/winter/trail-map/"
+      },
+      "season": {
+        "opening": "2026-12-26",
+        "openingNote": "Planned for Dec 26 on the Westside, with the Skyline Chair and beginner terrain; Mainside follows as conditions allow. Mt. Abram hasn't confirmed it since the Dec 24–25 storm, and flooding has closed the road in",
+        "closing": null,
+        "openingTentative": true,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 45,
+          "label": "Full day, ages 6–79, no blackouts"
+        },
+        "online": {
+          "price": 45,
+          "label": "Same price online"
+        },
+        "other": "One-time $4 Way Back Card (reusable RFID card) needed for every skier. Free for ages 5 and under and 80 and over",
+        "beginner": {
+          "name": "Magic carpet ticket",
+          "price": 10,
+          "covers": "the magic carpet at the Westside",
+          "source": "https://www.mtabram.com/lift-tickets/",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$109 Learn to Ski & Ride: 90-minute lesson, lift ticket and rentals",
+          "url": "https://www.mtabram.com/"
+        },
+        "source": "https://www.mtabram.com/lift-tickets/"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "label": "Thu–Sun",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Full day, no blackouts"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-18"
+          ],
+          "label": "MLK Day",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-02-11..2027-02-21"
+          ],
+          "label": "Holiday week, open daily",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Full day, no blackouts"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "ma-llbean",
+          "type": "llbean",
+          "title": "L.L.Bean Maine Day Thursdays",
+          "summary": "$19.60 lift tickets for Maine residents. In person only, with proof of residency.",
+          "price": 19.6,
+          "audience": "all",
+          "requires": "maine-resident",
+          "days": [
+            4
+          ],
+          "exclude": [
+            "2026-12-24..2027-01-03",
+            "2027-02-13..2027-02-21"
+          ],
+          "url": "https://www.mtabram.com/lift-tickets/"
+        }
+      ],
+      "notices": [
+        {
+          "text": "Road closed: as of Dec 25, flooding had shut Howe Hill Road, the only way in to Mt. Abram, with no reopening time given. Call (207) 875-5000 before you drive.",
+          "dates": [
+            "2026-12-25..2026-12-28"
+          ],
+          "url": "https://snowbrains.com/mt-abram-road-closed-flooding/"
+        },
+        {
+          "text": "Expect limited terrain at first: the plan was to open the Westside's beginner slopes (Skyline Chair), with no date yet for Mainside. Mt. Abram hasn't confirmed its opening since the storm.",
+          "dates": [
+            "2026-12-26..2027-01-03"
+          ],
+          "url": "https://www.mtabram.com/opening-day-2026/"
+        }
+      ],
+      "totals": {
+        "trails": 42,
+        "lifts": 4
+      }
+    },
+    {
+      "id": "black-mountain",
+      "name": "Black Mountain of Maine",
+      "town": "Rumford, ME",
+      "state": "ME",
+      "lat": 44.577263,
+      "lon": -70.616984,
+      "snocountryId": "207001",
+      "nws": {
+        "office": "GYX",
+        "x": 53,
+        "y": 98
+      },
+      "driveFromDefault": {
+        "minutes": 60,
+        "miles": 46
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.skiblackmountain.org/",
+        "report": "https://www.skiblackmountain.org/mountain-report",
+        "tickets": "https://www.skiblackmountain.org/tickets-passes-2026",
+        "hours": "https://www.skiblackmountain.org/hours",
+        "deals": "https://www.skiblackmountain.org/llbean",
+        "map": "https://images.squarespace-cdn.com/content/v1/6239f187acd93328188c9223/f763df67-6493-4ae6-939c-17106f1bc7c9/AlpineMapNew.png"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Black Mountain called off its Dec 26 opening and will name a new day after checking conditions (posted Dec 24). The snow report feed lists Dec 27, but the mountain's own report doesn't. Call (207) 364-8977",
+        "closing": null,
+        "openingTbd": true,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 70,
+          "label": "Weekend/holiday adult (Rumford residents $60)"
+        },
+        "online": {
+          "price": 70,
+          "label": "Same price online"
+        },
+        "other": "Thursday & Friday tickets $35 (sponsored by L.L.Bean). Half day from 1 PM $55. Grade 2 and younger and ages 75+ ski free; juniors $60 ($55 for Rumford residents). Military discount at the ticket window",
+        "learn": {
+          "text": "$100 Never Ever package: 1-hour group lesson, lift ticket and rentals. Saturdays, Sundays and holidays at noon; book at least a week ahead",
+          "url": "https://skiblackmountain.org/snowsports"
+        },
+        "source": "https://www.skiblackmountain.org/tickets-passes-2026"
+      },
+      "schedule": [
+        {
+          "days": [
+            4,
+            5
+          ],
+          "label": "Thu–Fri",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Check site"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 70,
+              "priceNote": "Adult non-resident · Half day (from 1 PM) $55"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-04..2027-03-31"
+          ],
+          "days": [
+            4,
+            5
+          ],
+          "label": "L.L.Bean Days",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 35,
+              "priceNote": "L.L.Bean-sponsored Thu/Fri rate"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2026-12-31",
+            "2027-01-01",
+            "2027-01-18",
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "Holiday & vacation week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 70,
+              "priceNote": "Holiday rate, adult non-resident"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "bm-llbean",
+          "type": "llbean",
+          "title": "L.L.Bean Days",
+          "summary": "$35 lift tickets and $10 uphill tickets on Thursdays and Fridays, plus free Nordic skiing and snowshoeing. Not combinable; excludes school vacation weeks.",
+          "price": 35,
+          "audience": "all",
+          "dates": [
+            "2027-01-04..2027-03-31"
+          ],
+          "days": [
+            4,
+            5
+          ],
+          "exclude": [
+            "2027-02-15..2027-02-19"
+          ],
+          "url": "https://www.skiblackmountain.org/llbean"
+        },
+        {
+          "id": "bm-free-nights",
+          "type": "free",
+          "title": "Free Ski Nights",
+          "summary": "Free skiing, riding and tubing on selected Wednesday nights, 5–9 PM (rentals $40). 2026–27 dates not announced yet.",
+          "price": 0,
+          "partial": true,
+          "audience": "all",
+          "tba": true,
+          "url": "https://www.skiblackmountain.org/free-ski-nights"
+        },
+        {
+          "id": "bm-llbean-store",
+          "type": "info",
+          "title": "L.L.Bean store discount",
+          "summary": "Any Black Mountain ticket gets you $10 off $100, $20 off $150 or $30 off $200 at L.L.Bean, Jan 1 to Mar 31.",
+          "dates": [
+            "2027-01-01..2027-03-31"
+          ],
+          "url": "https://www.skiblackmountain.org/llbean"
+        },
+        {
+          "id": "bm-gear",
+          "type": "info",
+          "title": "Free ticket with new gear",
+          "summary": "Buy new gear at a participating shop and get a free lift ticket. No end date given.",
+          "audience": "all",
+          "url": "https://skiblackmountain.org/"
+        }
+      ],
+      "notices": [
+        {
+          "text": "Black Mountain won't open Dec 26 as planned, and hasn't named a new day. The Last Run Pub is closed that day too.",
+          "dates": [
+            "2026-12-25..2026-12-26"
+          ],
+          "url": "https://skiblackmountain.org/mountain-report"
+        }
+      ],
+      "totals": {
+        "trails": 39
+      }
+    },
+    {
+      "id": "sunday-river",
+      "name": "Sunday River",
+      "town": "Newry, ME",
+      "state": "ME",
+      "lat": 44.468709,
+      "lon": -70.871714,
+      "snocountryId": "207009",
+      "nws": {
+        "office": "GYX",
+        "x": 45,
+        "y": 91
+      },
+      "driveFromDefault": {
+        "minutes": 61,
+        "miles": 46
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.sundayriver.com/",
+        "report": "https://www.sundayriver.com/mountain-report",
+        "tickets": "https://www.sundayriver.com/lift-tickets",
+        "hours": "https://www.sundayriver.com/hours-of-operation",
+        "deals": "https://www.sundayriver.com/deals-and-packages",
+        "map": "https://www.sundayriver.com/resort-maps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf",
+          "year": "2023–24",
+          "mb": 44
+        }
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": null,
+          "label": "No ticket window: tickets are sold online only"
+        },
+        "online": {
+          "price": 94,
+          "label": "Online, priced by date (store, Dec 21): $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April. The price goes up closer to the day, so buy ahead"
+        },
+        "other": "Each date's price on the planner comes from Sunday River's online store as of Dec 21. Half day from noon: $94 on Dec 23 and $115 on Dec 26. A twilight-only ticket (3–6 PM) is $54 in Christmas week (store, Dec 22)",
+        "beginner": {
+          "name": "Beginner ticket",
+          "price": 54,
+          "covers": "the learning terrain at South Ridge",
+          "dated": true,
+          "note": "Sold online only. $54 midweek, $64 weekends and holidays",
+          "source": "https://www.sundayriver.com/lift-tickets/beginner-lift-tickets",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.sundayriver.com/lift-tickets/full-day",
+        "learn": {
+          "text": "$230 Adult First Experience (ages 15+): 4-hour lesson, lift ticket and ski rental (store price for Dec 31)",
+          "url": "https://shop.sundayriver.com/l/lessons-and-rentals/group-lessons/p/adult-day-lessons?972=2272"
+        }
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 69,
+              "priceFrom": true,
+              "priceNote": "Official online price from $69, bought ahead. Lifts close 3:15–3:45 PM until mid-January"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 69
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-19..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday period",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 69
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-19..2027-01-02"
+          ],
+          "add": true,
+          "label": "Twilight skiing",
+          "sessions": [
+            {
+              "name": "Twilight",
+              "start": "15:00",
+              "end": "18:00",
+              "night": true,
+              "price": 54,
+              "priceNote": "Twilight-only ticket; included with a full- or half-day ticket (Chondola & South Ridge Express)"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-08..2027-01-09",
+            "2027-01-15..2027-01-17",
+            "2027-01-22..2027-01-23",
+            "2027-01-29..2027-01-30",
+            "2027-02-05..2027-02-06",
+            "2027-02-12..2027-02-20",
+            "2027-02-26..2027-02-27",
+            "2027-03-05..2027-03-06",
+            "2027-03-12..2027-03-13"
+          ],
+          "add": true,
+          "label": "Twilight skiing",
+          "sessions": [
+            {
+              "name": "Twilight",
+              "start": "15:00",
+              "end": "18:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Included with a full- or half-day ticket (Chondola & South Ridge Express)"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-31"
+          ],
+          "add": true,
+          "label": "New Year's Eve",
+          "sessions": [
+            {
+              "name": "New Year's Eve",
+              "start": "18:00",
+              "end": "20:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Lifts run until 8 PM"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "sr-12days",
+          "type": "package",
+          "title": "12 Days of Deals",
+          "summary": "Up to 40% off lodging, and adult 3–5 day Ticket Packs for $319 / $389 / $459 (no blackout dates; about $92–$106 a day). Ends Dec 25 at midnight.",
+          "audience": "all",
+          "dates": [
+            "2026-12-14..2026-12-25"
+          ],
+          "url": "https://www.sundayriver.com/deals-and-packages/12-days-of-deals"
+        },
+        {
+          "id": "sr-packs",
+          "type": "info",
+          "title": "3–5 day ticket packs",
+          "summary": "From $339 with no blackout dates, good at Sunday River, Sugarloaf, Loon and Pleasant Mountain.",
+          "audience": "all",
+          "dates": [
+            "2026-12-26..2027-05-02"
+          ],
+          "url": "https://www.sundayriver.com/lift-tickets"
+        }
+      ],
+      "notices": [
+        {
+          "text": "Lifts close early until mid-January, between 3:15 and 3:45 PM. Twilight lifts run later on twilight days.",
+          "dates": [
+            "2026-12-23..2027-01-15"
+          ],
+          "url": "https://www.sundayriver.com/hours-of-operation"
+        }
+      ],
+      "totals": {
+        "trails": 140
+      }
+    },
+    {
+      "id": "pleasant-mountain",
+      "name": "Pleasant Mountain",
+      "town": "Bridgton, ME",
+      "state": "ME",
+      "lat": 44.055551,
+      "lon": -70.817011,
+      "snocountryId": "207007",
+      "nws": {
+        "office": "GYX",
+        "x": 51,
+        "y": 73
+      },
+      "driveFromDefault": {
+        "minutes": 60,
+        "miles": 41
+      },
+      "lastChecked": "2026-12-23",
+      "hoursTentative": "Pleasant Mountain has posted hours only through Dec 30. After that, the times follow last season's pattern (night skiing 3:30–9 PM Mon–Sat).",
+      "links": {
+        "site": "https://www.pleasantmountain.com/",
+        "report": "https://www.pleasantmountain.com/mountain-report",
+        "tickets": "https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets",
+        "hours": "https://www.pleasantmountain.com/hours-of-operation",
+        "deals": "https://www.pleasantmountain.com/winter-activities/night-skiing",
+        "map": "https://www.pleasantmountain.com/trail-map"
+      },
+      "season": {
+        "opening": "2026-12-26",
+        "openingNote": "Opens Dec 26 with the Summit Express, Rabbit Run triple and beginner carpet, on six trails (posted Dec 22; no update since the storm)",
+        "closing": null,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 99,
+          "label": "Window, adult: $99 (from the store's ticket card)"
+        },
+        "online": {
+          "price": 62,
+          "label": "Online (store, Dec 21): $62 weekdays, $89 weekends and holidays. Mid-day (12:30 PM to close, night included) $50 weekdays, $67 weekends and holidays. Night $37 ($42 Saturdays and holidays), Monday Night Madness $26, Sunday afternoon $40"
+        },
+        "other": "Night skiing is included with a day ticket. Each date's price on the planner comes from Pleasant Mountain's online store as of Dec 21. Its own pages list $49 for the night and Sunday afternoon tickets; the store charges less",
+        "beginner": {
+          "name": "Beginner carpet ticket",
+          "price": 15,
+          "covers": "the Lil' Pine Carpet",
+          "dated": true,
+          "note": "A $45 beginner ticket adds the Rabbit Run chair",
+          "source": "https://www.pleasantmountain.com/tickets-and-ticket-packs/beginner-lift-tickets",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$105 midweek, $195 weekends and holidays: 2-hour adult lesson, beginner ticket and rentals",
+          "url": "https://www.pleasantmountain.com/lessons"
+        },
+        "source": "https://shop.pleasantmountain.com/s/ticket-packs"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 62,
+              "priceNote": "Online starting at $62 (Boston.com, Dec 9, 2026); varies by date",
+              "priceFrom": true
+            },
+            {
+              "name": "Night",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Night ticket (3:30 PM–close), price online; included with a day ticket"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 62
+            },
+            {
+              "name": "Night",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Night ticket (3:30 PM–close), price online; included with a day ticket"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday (no night skiing)",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 62
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-02",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-20"
+          ],
+          "label": "Holiday period",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 62
+            },
+            {
+              "name": "Night",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Holiday night skiing (includes holiday Sundays)"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2026-12-27",
+            "2026-12-29..2026-12-30"
+          ],
+          "label": "Opening week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 62
+            },
+            {
+              "name": "Night",
+              "start": "15:30",
+              "end": "20:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Holiday night skiing (includes holiday Sundays)"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "pm-mnm",
+          "type": "night",
+          "title": "Monday Night Madness",
+          "summary": "$26 night ticket, 3:30 PM to close, every Monday Dec 28–Mar 22 (holiday Mondays too).",
+          "price": 26,
+          "partial": true,
+          "audience": "all",
+          "days": [
+            1
+          ],
+          "url": "https://shop.pleasantmountain.com/s/ticket-packs",
+          "dates": [
+            "2026-12-28..2027-03-22"
+          ]
+        },
+        {
+          "id": "pm-sunday-pm",
+          "type": "special",
+          "title": "Sunday PM Savings",
+          "summary": "$40 to ski Sunday afternoon, 12:30–4:30 PM. Sold for most Sundays Jan 3–Apr 4; not Dec 27, Jan 17 or Feb 14.",
+          "price": 40,
+          "partial": true,
+          "audience": "all",
+          "days": [
+            0
+          ],
+          "exclude": [
+            "2027-01-17",
+            "2027-02-14"
+          ],
+          "url": "https://shop.pleasantmountain.com/s/ticket-packs",
+          "dates": [
+            "2027-01-03..2027-04-04"
+          ]
+        }
+      ],
+      "notices": [
+        {
+          "text": "Opening with six trails. The Summit Express serves intermediate and advanced terrain only; beginners have the Rabbit Run triple and the carpet.",
+          "dates": [
+            "2026-12-26..2027-01-03"
+          ],
+          "url": "https://www.pleasantmountain.com/mountain-report"
+        },
+        {
+          "text": "Its hours page lists Thursday and Friday as closed, which we read as the days before opening: the store is selling day and night tickets for this date.",
+          "dates": [
+            "2026-12-31..2027-01-01"
+          ],
+          "url": "https://www.pleasantmountain.com/hours"
+        }
+      ],
+      "totals": {
+        "trails": 44
+      }
+    },
+    {
+      "id": "saddleback",
+      "name": "Saddleback",
+      "town": "Rangeley, ME",
+      "state": "ME",
+      "lat": 44.946017,
+      "lon": -70.525167,
+      "snocountryId": "207006",
+      "nws": {
+        "office": "GYX",
+        "x": 53,
+        "y": 115
+      },
+      "driveFromDefault": {
+        "minutes": 114,
+        "miles": 88
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.saddlebackmaine.com/",
+        "report": "https://www.saddlebackmaine.com/mountain-report/",
+        "tickets": "https://www.saddlebackmaine.com/lift-tickets/",
+        "hours": "https://www.saddlebackmaine.com/hours-of-operation/",
+        "deals": "https://www.saddlebackmaine.com/lift-tickets/",
+        "map": "https://www.saddlebackmaine.com/trail-maps/",
+        "mapPdf": {
+          "url": "https://www.saddlebackmaine.com/wp-content/uploads/2026/12/SDLBK_TrailMap_2027_v4_compressed.pdf",
+          "year": "2026–27",
+          "mb": 3.1
+        }
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season (opened Dec 4)",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 140,
+          "label": "Day-of window price, adult 1 day"
+        },
+        "online": {
+          "price": 63,
+          "label": "Online, priced by date (store, Dec 21): $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29. Tickets sell in price tiers, so the cheapest go first. Always below the $140 window"
+        },
+        "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski. Indy Pass partner with no blackouts: reserve online and sign the waiver ahead, or expect a 30–50 minute window line on busy days. One-time $5 Flow Card. Ages 0–5 and 80+ pay $5. Two-day packs $259",
+        "beginner": {
+          "name": "Lower Mountain & Wheeler Slope ticket",
+          "price": 59,
+          "covers": "the South Branch and Sandy quads and the Mollychunkamunk carpet",
+          "note": "The carpet runs on weekends and when the ski school needs it",
+          "source": "https://shop.saddlebackmaine.com/s/lift-tickets",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.saddlebackmaine.com/lift-tickets/",
+        "learn": {
+          "text": "$175 first-timer package (ages 14+): group lesson, Lower Mountain ticket and rentals. A group lesson alone is $99",
+          "url": "https://shop.saddlebackmaine.com/s/ski-ride-lessons/adults/"
+        }
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:50",
+              "price": 63,
+              "priceFrom": true,
+              "priceNote": "From $63 most midweek days before March (store); window $140"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:50",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 44,
+              "priceCap": 140
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday period",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:50",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 44,
+              "priceCap": 140
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25 for the storm"
+        }
+      ],
+      "deals": [
+        {
+          "id": "sb-maine-thu",
+          "type": "discount",
+          "title": "Maine Resident Thursdays",
+          "summary": "50% off the window rate on Thursdays for Maine residents ($70 adult), plus half off group lessons. Needs a Maine billing address. Not Dec 31 or Feb 18.",
+          "price": 70,
+          "audience": "all",
+          "requires": "maine-resident",
+          "days": [
+            4
+          ],
+          "url": "https://www.saddlebackmaine.com/lift-tickets/",
+          "exclude": [
+            "2026-12-31",
+            "2027-02-18"
+          ]
+        },
+        {
+          "id": "sb-quimby",
+          "type": "info",
+          "title": "Quimby Days",
+          "summary": "Free lift tickets for guests 17 and under on scheduled Quimby Days (see Saddleback's site for dates).",
+          "audience": "youth",
+          "tba": true,
+          "url": "https://www.saddlebackmaine.com/lift-tickets/"
+        }
+      ],
+      "notices": [
+        {
+          "text": "Saddleback stayed closed on Christmas Day. It expects to be skiing Dec 26, with lifts and trails to be announced the afternoon before.",
+          "dates": [
+            "2026-12-25..2026-12-26"
+          ],
+          "url": "https://www.saddlebackmaine.com/mountain-report/"
+        }
+      ]
+    },
+    {
+      "id": "spruce-mountain",
+      "name": "Spruce Mountain",
+      "town": "Jay, ME",
+      "state": "ME",
+      "lat": 44.4778,
+      "lon": -70.2025,
+      "snocountryId": null,
+      "nws": {
+        "office": "GYX",
+        "x": 67,
+        "y": 96
+      },
+      "driveFromDefault": {
+        "minutes": 38,
+        "miles": 29
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://sprucemountain.org/",
+        "report": "https://sprucemountain.org/",
+        "tickets": "https://sprucemountainmaine.wordpress.com/hours-and-rates/",
+        "hours": "https://sprucemountainmaine.wordpress.com/hours-and-rates/",
+        "map": "https://skimap.org/skimaps/view/36781",
+        "mapNote": "Trail map is the 2025 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "openingNote": "No 2026–27 opening day announced yet; it was making snow on Dec 20. It opens more hours on holidays and school breaks. Call (207) 897-4090",
+        "closing": null,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 35,
+          "label": "Adult, over 6 hours (last posted rate); $30 for 6 hours or less"
+        },
+        "online": {
+          "price": null,
+          "label": "No online sales listed"
+        },
+        "other": "Volunteer-run community hill. Hours and rates are from its last posted schedule; check before you go.",
+        "source": "https://sprucemountainmaine.wordpress.com/hours-and-rates/"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            5
+          ],
+          "label": "Weeknight (last posted)",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "17:00",
+              "end": "20:00",
+              "price": 30,
+              "night": true,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday (last posted)",
+          "sessions": [
+            {
+              "name": "Day & night",
+              "start": "10:00",
+              "end": "20:00",
+              "price": 35,
+              "night": true,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday (last posted)",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "18:00",
+              "price": 35,
+              "tentative": true
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "titcomb",
+      "name": "Titcomb Mountain",
+      "town": "Farmington, ME",
+      "state": "ME",
+      "lat": 44.648407,
+      "lon": -70.17119,
+      "snocountryId": "207011",
+      "nws": {
+        "office": "GYX",
+        "x": 67,
+        "y": 104
+      },
+      "driveFromDefault": {
+        "minutes": 59,
+        "miles": 44
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.titcombmountain.com/",
+        "report": "https://www.titcombmountain.com/the-mountain",
+        "tickets": "https://www.titcombmountain.com/day-tickets",
+        "hours": "https://www.titcombmountain.com/",
+        "map": "https://www.titcombmountain.com/the-mountain/trail-maps"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Opening day TBA. As of Dec 24 it was still closed: snowmaking repairs are done, and it will make snow on the next cold nights",
+        "closing": null,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 50,
+          "label": "Adult (18–69) full day"
+        },
+        "online": {
+          "price": null,
+          "label": "No online sales listed"
+        },
+        "other": "Half day $35: Sat from 2 PM, Sun from 1 PM, Tue–Thu from 3 PM, and holiday weekdays from 2 PM (not listed for Fridays). Seniors 70+ and kids 5 and under ski free, and so do UMF students with a current ID. Night skiing Wednesday and Saturday.",
+        "beginner": {
+          "name": "Pony-only ticket",
+          "price": 10,
+          "covers": "the Pony handle tow on the learning slope",
+          "source": "https://www.titcombmountain.com/day-tickets",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.titcombmountain.com/day-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            2,
+            4
+          ],
+          "label": "Weekday afternoon",
+          "sessions": [
+            {
+              "name": "Afternoon",
+              "start": "15:00",
+              "end": "18:00",
+              "price": 35,
+              "priceNote": "Half-day ticket (3 PM–close)"
+            }
+          ]
+        },
+        {
+          "days": [
+            3
+          ],
+          "label": "Wednesday",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "15:00",
+              "end": "18:00",
+              "price": 35,
+              "night": true,
+              "priceNote": "Half-day ticket (3 PM–close); night skiing"
+            }
+          ]
+        },
+        {
+          "days": [
+            5
+          ],
+          "label": "Friday",
+          "sessions": [
+            {
+              "name": "Afternoon & evening",
+              "start": "15:00",
+              "end": "19:00",
+              "price": 50,
+              "priceNote": "Full-day rate; half-day tickets aren't listed for Fridays"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 50
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "19:00",
+              "price": 35,
+              "priceNote": "From 2 PM"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "19:00",
+              "price": null,
+              "night": true,
+              "priceNote": "Included with a day or half-day ticket"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 50
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "16:00",
+              "price": 35,
+              "priceNote": "From 1 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2027-01-01",
+            "2027-02-15..2027-02-19"
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Holiday week (hours not posted)",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 50,
+              "tentative": true,
+              "priceNote": "Holiday weekday hours aren't posted yet"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "16:00",
+              "price": 35,
+              "tentative": true,
+              "priceNote": "Holiday weekdays from 2 PM"
+            }
+          ]
+        }
+      ],
+      "deals": [],
+      "totals": {
+        "trails": 16
+      }
+    },
+    {
+      "id": "powderhouse-hill",
+      "name": "Powderhouse Hill",
+      "town": "South Berwick, ME",
+      "state": "ME",
+      "lat": 43.2338,
+      "lon": -70.8016,
+      "snocountryId": null,
+      "nws": {
+        "office": "GYX",
+        "x": 58,
+        "y": 35
+      },
+      "driveFromDefault": {
+        "minutes": 79,
+        "miles": 76
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://www.powderhousehill.com/",
+        "report": "https://visitmaine.com/organization/powderhouse-hill-ski-area/4607/",
+        "tickets": "https://visitmaine.com/organization/powderhouse-hill-ski-area/4607/",
+        "hours": "https://visitmaine.com/organization/powderhouse-hill-ski-area/4607/",
+        "map": "https://skimap.org/skimaps/view/10211",
+        "mapNote": "Trail map is the 2015 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "openingNote": "Opens when there's natural snow. Hours from its Google Maps listing (Dec 2026): Wed & Fri 7–9 PM, Sat & Sun noon–4 PM, snow permitting",
+        "closing": null,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 5,
+          "label": "Rope tow, $5 all day (the 2025–26 rate, per reviewers)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online sales"
+        },
+        "other": "Maine's southernmost ski area: 3 short trails on one volunteer-run rope tow, with a free sledding hill next door. Its own website doesn't load, so the buttons open Visit Maine's listing. Call (207) 384-5858 before driving.",
+        "source": "https://visitmaine.com/organization/powderhouse-hill-ski-area/4607/"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            5
+          ],
+          "label": "Wed & Fri nights",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "19:00",
+              "end": "21:00",
+              "price": 5,
+              "night": true,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend afternoons",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 5,
+              "tentative": true
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "camden-snow-bowl",
+      "name": "Camden Snow Bowl",
+      "town": "Camden, ME",
+      "state": "ME",
+      "lat": 44.214747,
+      "lon": -69.138673,
+      "snocountryId": "207002",
+      "nws": {
+        "office": "GYX",
+        "x": 104,
+        "y": 90
+      },
+      "driveFromDefault": {
+        "minutes": 85,
+        "miles": 67
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://camdensnowbowl.com/",
+        "report": "https://camdensnowbowl.com/current-conditions/",
+        "tickets": "https://camdensnowbowl.com/lift-ticket/",
+        "hours": "https://camdenmaine.gov/departments/parks___recreation/",
+        "map": "https://camdensnowbowl.com/ski-trail-map/",
+        "mapPdf": {
+          "url": "https://camdensnowbowl.com/wp-content/uploads/2025/06/Camden-Trail-Map-8x10-2025_3.pdf",
+          "year": "2025",
+          "mb": 0.5
+        }
+      },
+      "season": {
+        "opening": "2027-01-09",
+        "openingNote": "Camden's best estimate is January 9, 2027. Mild weather has slowed snowmaking, and it will open sooner if it can (posted Dec 23)",
+        "closing": null,
+        "openingTentative": true,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 65,
+          "label": "Adult (19–69) full day: $65 weekends, holidays and vacation weeks; $55 Wed–Fri",
+          "low": 55
+        },
+        "online": {
+          "price": 58.5,
+          "label": "10% off online: $58.50 weekends/holidays, $49.50 Wed–Fri, night $34.20",
+          "low": 49.5
+        },
+        "other": "Night 3–7 PM Wed–Fri $38 at the window (not during vacation weeks). Half day noon–4 PM $55 on weekends and holidays. One-time $5 ticket card. The resort lists Jan 19 as MLK Day; MLK Day 2027 is Monday Jan 18, which is used here. Ages 5 and under ski free, and a military ID gets 10% off in person",
+        "beginner": {
+          "name": "Slipway ticket",
+          "price": 16,
+          "covers": "the Slipway carpet in the beginner area",
+          "source": "https://camdensnowbowl.com/lift-ticket/",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$85 Beginner Special (ages 7+): 90-minute lesson, Slipway ticket and rentals",
+          "url": "https://camdensnowbowl.com/"
+        },
+        "source": "https://camdensnowbowl.com/lift-ticket/"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "19:00",
+              "price": 49.5,
+              "priceNote": "Online price (10% off the $55 window price)"
+            },
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "19:00",
+              "price": 34.2,
+              "night": true,
+              "priceNote": "Online price (10% off the $38 window price)"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 58.5,
+              "priceNote": "Online price (10% off the $65 window price)"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 49.5,
+              "priceNote": "Noon–4 PM, online (window $55)"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-23..2027-01-03",
+            "2027-01-18",
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "Holiday / vacation week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 58.5,
+              "priceNote": "Online price (10% off the $65 window price)"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 49.5,
+              "priceNote": "Noon–4 PM, online (window $55)"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Christmas Day"
+        }
+      ],
+      "deals": [
+        {
+          "id": "camden-wed-resident",
+          "type": "info",
+          "title": "Camden residents ski free Wednesdays",
+          "summary": "Free on Wednesdays for Camden residents, at the ticket counter with proof of residency.",
+          "audience": "all",
+          "days": [
+            3
+          ],
+          "url": "https://camdensnowbowl.com/lift-ticket/"
+        }
+      ],
+      "totals": {
+        "trails": 28
+      }
+    },
+    {
+      "id": "cranmore",
+      "name": "Cranmore",
+      "town": "North Conway, NH",
+      "state": "NH",
+      "lat": 44.056752,
+      "lon": -71.100665,
+      "snocountryId": "603007",
+      "nws": {
+        "office": "GYX",
+        "x": 41,
+        "y": 71
+      },
+      "driveFromDefault": {
+        "minutes": 90,
+        "miles": 61
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://cranmore.com/",
+        "report": "https://cranmore.com/snow-report",
+        "tickets": "https://cranmore.com/tickets",
+        "hours": "https://cranmore.com/hours",
+        "map": "https://cranmore.com/trail-map"
+      },
+      "season": {
+        "opening": "2026-12-26",
+        "openingNote": "Closed after its early-December start; reopens Dec 26 for daily operations",
+        "closing": null,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 134,
+          "label": "Window, adult 13+: $134 weekends and holidays, $104 midweek",
+          "low": 104
+        },
+        "online": {
+          "price": 85,
+          "label": "Online, priced by date (store, Dec 21; adult 19–65): $79 Christmas week, $85 most midweek days, $104 weekends, $119 holiday weekends and Presidents' week, $59 on Sunday Deal Days"
+        },
+        "other": "Twilight 2–8 PM $79 (Wednesdays and Saturdays through Mar 13, daily in vacation periods); advance discounts don't apply to twilight. 4-hour ticket $94 midweek / $114 weekends at the window. One-time $5 card fee. 2-Day Flex ticket $209 through Dec 31, then $239, with no blackout dates. $15 off full-price tickets for military and first responders",
+        "beginner": {
+          "name": "Beginner Basin ticket",
+          "price": 34,
+          "covers": "the C-More's Double and the Magic and Flying carpets",
+          "prices": [
+            {
+              "price": 54,
+              "days": [
+                0,
+                6
+              ]
+            },
+            {
+              "price": 54,
+              "dates": [
+                "2026-12-26..2027-01-02",
+                "2027-01-16..2027-01-17",
+                "2027-02-13..2027-02-20"
+              ]
+            }
+          ],
+          "note": "Sold on site, not online. $34 midweek, $54 weekends and holidays",
+          "source": "https://cranmore.com/faq",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$169 adult first-timer package (ages 13+): 90-minute lesson, Beginner Basin ticket and rentals. Friday to Sunday, and daily in holiday periods, at 10:30 AM and 12:30 PM; $10 off online outside holidays",
+          "url": "https://cranmore.com/lessons"
+        },
+        "source": "https://cranmore.com/tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 104,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 134,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "days": [
+            3,
+            6
+          ],
+          "dates": [
+            "2027-01-04..2027-03-13"
+          ],
+          "add": true,
+          "label": "Twilight",
+          "sessions": [
+            {
+              "name": "Twilight",
+              "start": "14:00",
+              "end": "20:00",
+              "price": 79,
+              "night": true,
+              "priceNote": "2–8 PM, limited terrain off the South Quad"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03"
+          ],
+          "label": "Christmas vacation week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 134,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-31"
+          ],
+          "add": true,
+          "label": "New Year's Eve",
+          "sessions": [
+            {
+              "name": "New Year's Eve",
+              "start": "16:00",
+              "end": "20:00",
+              "price": null,
+              "night": true,
+              "priceNote": "Lifts run until 8 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-16..2027-01-17",
+            "2027-02-13..2027-02-20"
+          ],
+          "label": "Holiday period",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 134,
+              "priceNote": "Window price; online is cheaper"
+            },
+            {
+              "name": "Twilight",
+              "start": "14:00",
+              "end": "20:00",
+              "price": 79,
+              "night": true,
+              "priceNote": "2–8 PM, daily in vacation periods"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-18"
+          ],
+          "label": "MLK Day",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 104,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "cr-sunday-deal",
+          "type": "special",
+          "title": "Sunday Deal Days",
+          "summary": "$59 lift tickets for all ages on select Sundays when bought online in advance. Limited quantities.",
+          "price": 59,
+          "audience": "all",
+          "dates": [
+            "2027-01-10",
+            "2027-02-07",
+            "2027-03-14"
+          ],
+          "url": "https://cranmore.com/specials"
+        },
+        {
+          "id": "cr-locals",
+          "type": "info",
+          "title": "Locals' prices",
+          "summary": "$39 on Sundays after noon and $35 on Wednesdays 2–8 PM for residents of Carroll or Coös County (NH) or Oxford County (ME), with proof. Not in holiday periods.",
+          "audience": "all",
+          "url": "https://cranmore.com/locals"
+        }
+      ]
+    },
+    {
+      "id": "king-pine",
+      "name": "King Pine",
+      "town": "Madison, NH",
+      "state": "NH",
+      "lat": 43.869934,
+      "lon": -71.090993,
+      "snocountryId": "603011",
+      "nws": {
+        "office": "GYX",
+        "x": 43,
+        "y": 62
+      },
+      "driveFromDefault": {
+        "minutes": 88,
+        "miles": 60
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.kingpine.com/",
+        "report": "https://www.kingpine.com/the-mountain/snow-report/",
+        "tickets": "https://www.kingpine.com/tickets-passes/ticket-rates/",
+        "hours": "https://www.kingpine.com/tickets-passes/ticket-rates/",
+        "map": "https://www.kingpine.com/the-mountain/trail-map/"
+      },
+      "season": {
+        "opening": "2026-12-17",
+        "openingNote": "Opened Dec 17",
+        "closing": "2027-03-28"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 87,
+          "label": "Adult (13–64) full day: $87 peak weekends/holidays, $57 peak midweek, $75 / $52 early and late season"
+        },
+        "online": {
+          "price": 87,
+          "label": "Same posted rates online (buy 24 hours ahead recommended)"
+        },
+        "other": "Afternoon half day from 1:30 PM in peak season (12:30 PM early/late). Twilight from 3:30 PM: $33 midweek, $38 weekends/holidays. $20 Twilight Tuesdays 3:30–8 PM from Jan 5, not on holiday weeks. The Black Bear lift closes at 4 PM daily. Indy Pass accepted. Ages 5 and under and 80+ ski free midweek ($15 weekends and holidays), and 70+ pay $20 midweek, $34 weekends. Two days: $148 weekends and holidays, $103 peak midweek",
+        "beginner": {
+          "name": "Carpet-only ticket",
+          "price": 15,
+          "covers": "the two surface carpets",
+          "source": "https://www.kingpine.com/tickets-passes/ticket-rates/",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.kingpine.com/tickets-passes/ticket-rates/",
+        "learn": {
+          "text": "$123 adult package (ages 13+): 2-hour beginner group lesson, surface-lift ticket and rental",
+          "url": "https://kingpine.resortstore.net/en/catalogue/ski-2-hour-beginner-group-lesson-adult-lesson-package-ages-13_438/"
+        }
+      },
+      "schedule": [
+        {
+          "dates": [
+            "2026-12-17..2026-12-23"
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Early season midweek",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 52
+            },
+            {
+              "name": "Half day",
+              "start": "12:30",
+              "end": "16:00",
+              "price": 44,
+              "priceNote": "From 12:30 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-19..2026-12-20"
+          ],
+          "label": "Early season weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 75
+            },
+            {
+              "name": "Half day",
+              "start": "12:30",
+              "end": "16:00",
+              "price": 60,
+              "priceNote": "From 12:30 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-02-28"
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Peak midweek",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 57
+            },
+            {
+              "name": "Half day",
+              "start": "13:30",
+              "end": "18:00",
+              "price": 49,
+              "priceNote": "From 1:30 PM"
+            },
+            {
+              "name": "Twilight",
+              "start": "15:30",
+              "end": "18:00",
+              "price": 33,
+              "night": true,
+              "priceNote": "From 3:30 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-22..2027-02-26"
+          ],
+          "label": "Peak midweek (rate assumed)",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 57,
+              "est": true,
+              "priceNote": "The posted midweek table ends Feb 12; peak midweek rate assumed"
+            },
+            {
+              "name": "Half day",
+              "start": "13:30",
+              "end": "18:00",
+              "price": 49,
+              "est": true,
+              "priceNote": "From 1:30 PM; rate assumed"
+            },
+            {
+              "name": "Twilight",
+              "start": "15:30",
+              "end": "18:00",
+              "price": 33,
+              "night": true,
+              "est": true,
+              "priceNote": "From 3:30 PM; rate assumed"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-05..2027-02-28"
+          ],
+          "days": [
+            2
+          ],
+          "exclude": [
+            "2026-12-26..2027-01-01",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "add": true,
+          "label": "Tuesday night",
+          "sessions": [
+            {
+              "name": "Tuesday night",
+              "start": "18:00",
+              "end": "20:00",
+              "price": 20,
+              "night": true,
+              "priceNote": "$20 Twilight Tuesday ticket, 3:30–8 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-02-28"
+          ],
+          "days": [
+            0,
+            6
+          ],
+          "label": "Peak weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 87
+            },
+            {
+              "name": "Half day",
+              "start": "13:30",
+              "end": "18:00",
+              "price": 68,
+              "priceNote": "From 1:30 PM"
+            },
+            {
+              "name": "Twilight",
+              "start": "15:30",
+              "end": "18:00",
+              "price": 38,
+              "night": true,
+              "priceNote": "From 3:30 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-01",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday period",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 87
+            },
+            {
+              "name": "Half day",
+              "start": "13:30",
+              "end": "18:00",
+              "price": 68,
+              "priceNote": "From 1:30 PM"
+            },
+            {
+              "name": "Twilight",
+              "start": "15:30",
+              "end": "18:00",
+              "price": 38,
+              "night": true,
+              "priceNote": "From 3:30 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24",
+            "2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 (weather) and Christmas Day"
+        },
+        {
+          "dates": [
+            "2027-03-01..2027-03-26"
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Late season midweek",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 52
+            },
+            {
+              "name": "Half day",
+              "start": "12:30",
+              "end": "16:00",
+              "price": 44,
+              "priceNote": "From 12:30 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-02..2027-03-23"
+          ],
+          "days": [
+            2
+          ],
+          "add": true,
+          "label": "Tuesday night",
+          "sessions": [
+            {
+              "name": "Tuesday night",
+              "start": "16:00",
+              "end": "20:00",
+              "price": null,
+              "night": true,
+              "priceNote": "Open until 8 PM on Tuesdays; the March night price isn't posted"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-06..2027-03-28"
+          ],
+          "days": [
+            0,
+            6
+          ],
+          "label": "Late season weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 75
+            },
+            {
+              "name": "Half day",
+              "start": "12:30",
+              "end": "16:00",
+              "price": 60,
+              "priceNote": "From 12:30 PM"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "kp-twilight-tue",
+          "type": "night",
+          "title": "$20 Twilight Tuesdays",
+          "summary": "$20 lift tickets 3:30–8 PM for all ages, plus $20 rentals and tubing. Starts Jan 5; not on holiday or vacation weeks.",
+          "price": 20,
+          "partial": true,
+          "audience": "all",
+          "days": [
+            2
+          ],
+          "dates": [
+            "2027-01-05..2027-03-23"
+          ],
+          "exclude": [
+            "2027-02-16"
+          ],
+          "url": "https://www.kingpine.com/tickets-passes/specials/"
+        }
+      ],
+      "totals": {
+        "lifts": 5
+      }
+    },
+    {
+      "id": "attitash",
+      "name": "Attitash",
+      "town": "Bartlett, NH",
+      "state": "NH",
+      "lat": 44.076362,
+      "lon": -71.230064,
+      "snocountryId": "603002",
+      "nws": {
+        "office": "GYX",
+        "x": 37,
+        "y": 71
+      },
+      "driveFromDefault": {
+        "minutes": 99,
+        "miles": 69
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.attitash.com/",
+        "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "tickets": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx",
+        "map": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "mapPdf": {
+          "url": "https://www.attitash.com/-/aemasset/sitecore/attitash/maps/winter-2025-2026/20251226_AT_winter-trail_map_001.pdf",
+          "year": "2025–26",
+          "mb": 0.6
+        },
+        "hours": "https://www.attitash.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": "2027-04-04"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 165,
+          "label": "Window, adult 18–64: $165 on weekends, holidays and vacation weeks, $132 other days",
+          "low": 132
+        },
+        "online": {
+          "price": 119,
+          "label": "Online, priced by date (store, Dec 21): $119 most days, $149 weekends, holidays, Christmas week and Presidents' week. Tickets are limited and the price can rise closer to the day"
+        },
+        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Attitash's online store as of Dec 21. The store sells tickets through Apr 4, the planned last day. Google may label it temporarily closed, but it's open for the season.",
+        "source": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": 132,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:30",
+              "price": 165,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25 for the storm"
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "To be confirmed after the storm",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:30",
+              "price": 165,
+              "tentative": true,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        }
+      ],
+      "deals": [],
+      "notices": [
+        {
+          "text": "Attitash hasn't fully confirmed Dec 26: its Facebook page said Dec 23 it plans to reopen then, but its hours page still says TBA as of Dec 25. Check it before you go.",
+          "dates": [
+            "2026-12-26"
+          ],
+          "url": "https://www.attitash.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+        }
+      ],
+      "totals": {
+        "trails": 80,
+        "lifts": 8
+      }
+    },
+    {
+      "id": "hermon-mountain",
+      "name": "Hermon Mountain",
+      "town": "Hermon, ME",
+      "state": "ME",
+      "lat": 44.7796,
+      "lon": -68.9602,
+      "nws": {
+        "office": "CAR",
+        "x": 60,
+        "y": 72
+      },
+      "driveFromDefault": {
+        "minutes": 98,
+        "miles": 102
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://skihermonmountain.com/",
+        "report": "https://skihermonmountain.com/",
+        "tickets": "https://skihermonmountain.com/rates/",
+        "store": "https://book.singenuity.com/997/catalog/activities",
+        "map": "https://www.newenglandskihistory.com/maps/viewmap.php?id=15361",
+        "mapNote": "Trail map is the 2025–26 copy on New England Ski History"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "No opening day announced. On Dec 24 Hermon said its snow was still in piles, and it would look again after the rain and make more in the next cold spell. It plans to open every day this winter, with weekday skiing from 4 PM. Call (207) 848-5192",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 60,
+          "label": "Adult 13+: $60 weekends, $45 weekdays",
+          "low": 45
+        },
+        "online": {
+          "price": 60,
+          "label": "Same prices in the online store: $60 weekends, $45 weekdays",
+          "low": 45
+        },
+        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Juniors pay $40 weekdays; on weekends $55, $40 for a half day or $35 for the evening. Adult season pass $615. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
+        "source": "https://skihermonmountain.com/rates/"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday evenings",
+          "sessions": [
+            {
+              "name": "Evening",
+              "start": "16:00",
+              "end": null,
+              "price": 45,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Weekday ticket; skiing starts at 4 PM"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": null,
+              "end": null,
+              "price": 60,
+              "tentative": true,
+              "priceNote": "Valid open to close; hours not posted"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": null,
+              "price": 45,
+              "tentative": true,
+              "priceNote": "From 1 PM to close"
+            },
+            {
+              "name": "Evening",
+              "start": "16:00",
+              "end": null,
+              "price": 35,
+              "night": true,
+              "tentative": true,
+              "priceNote": "From 4 PM to close"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "baker-mountain",
+      "name": "Baker Mountain",
+      "town": "Moscow (Bingham), ME",
+      "state": "ME",
+      "lat": 45.086936,
+      "lon": -69.9094,
+      "snocountryId": "207024",
+      "nws": {
+        "office": "GYX",
+        "x": 72,
+        "y": 125
+      },
+      "driveFromDefault": {
+        "minutes": 109,
+        "miles": 96
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
+        "report": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
+        "tickets": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE",
+        "map": "https://skimap.org/skimaps/view/39615",
+        "mapNote": "Trail map is the 2026 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Volunteer-run T-bar hill with natural snow only; it opens once there's enough snow. Season passes for 2026–27 are on sale. Some Saturday nights too",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 20,
+          "label": "Day or night ticket: $20 (Ski Maine and a February 2026 visit; the town's page still shows $15)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online sales"
+        },
+        "other": "One T-bar and 5–6 trails, run by the volunteer nonprofit Baker Mt. Ski Tow Club. Rentals $14; free lessons by appointment; lodge lunches about $4.75. Check the club's Facebook page or call (207) 717-0404 before going.",
+        "source": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 20,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "add": true,
+          "label": "Some Saturday nights",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:30",
+              "end": "20:30",
+              "price": 20,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Only on some Saturdays"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "February vacation",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 20,
+              "tentative": true,
+              "priceNote": "Open during February vacation; weekday hours not posted, weekend hours shown"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "black-mountain-nh",
+      "name": "Black Mountain (Jackson)",
+      "town": "Jackson, NH",
+      "state": "NH",
+      "lat": 44.172438,
+      "lon": -71.165835,
+      "snocountryId": "603004",
+      "nws": {
+        "office": "GYX",
+        "x": 38,
+        "y": 76
+      },
+      "driveFromDefault": {
+        "minutes": 102,
+        "miles": 70
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.blackmt.com/",
+        "report": "https://www.blackmt.com/conditions",
+        "tickets": "https://www.blackmt.com/tickets",
+        "store": "https://estore.blackmt.com/products/lift-tickets",
+        "map": "https://www.blackmt.com/trail-map"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open 7 days a week (opened Nov 25)",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 149,
+          "label": "Window, adult 18+: $149 (the store shows each online price as a saving off $149)"
+        },
+        "online": {
+          "price": 49,
+          "label": "Online, priced by date (store, Dec 21): $49 most days, $69–$99 many weekends and Presidents' week, $119 Dec 26–29, Dec 31 and Jan 16. The cheapest tickets for each day sell first"
+        },
+        "other": "Each skier needs a reusable RFID card ($5). Each date's price on the planner comes from Black Mountain's online store as of Dec 21. Indy Pass partner. Daily ticket sales are capped, so busy weekends and holidays can sell out.",
+        "source": "https://www.blackmt.com/tickets",
+        "learn": {
+          "text": "$164 first-timer package (ages 15+): one lesson, lift ticket and rentals",
+          "url": "https://estore.blackmt.com/products/2627-learn-to-ski-or-snowboard-package"
+        }
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "label": "Daily",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 49
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "bmnh-fnl",
+          "type": "info",
+          "title": "Friday Night Lights",
+          "summary": "Uphill party on Fridays, 5:30–8 PM (last climb 7:45): skin up the lit trail, champagne and fondue at the Alpine Cabin, ski down, then après in the Lostbo Pub. Its pages disagree on whether snowcat rides are running. Separate uphill ticket, priced by date.",
+          "audience": "all",
+          "days": [
+            5
+          ],
+          "url": "https://www.blackmt.com/friday-night-lights",
+          "exclude": [
+            "2026-12-25"
+          ]
+        },
+        {
+          "id": "bmnh-otherpass",
+          "type": "info",
+          "title": "$25 with another ski area's season pass",
+          "summary": "Show a season pass from any other ski area and pay $25 for a lift ticket, through Christmas Day.",
+          "audience": "all",
+          "dates": [
+            "2026-12-22..2026-12-25"
+          ],
+          "url": "https://www.blackmt.com/conditions"
+        },
+        {
+          "id": "bmnh-fnl-xmas",
+          "type": "package",
+          "title": "Friday Night Lights, every night",
+          "summary": "The uphill evening runs nightly Dec 25–30, 5:30–8 PM. Separate uphill ticket, priced by date.",
+          "audience": "all",
+          "dates": [
+            "2026-12-25..2026-12-30"
+          ],
+          "url": "https://www.blackmt.com/conditions"
+        },
+        {
+          "id": "bmnh-stay",
+          "type": "package",
+          "title": "Ski + stay at Whitney's Inn",
+          "summary": "From $99 through Christmas Day, limited rooms. The mountain says a family of four can ski and stay for under $199.",
+          "audience": "all",
+          "dates": [
+            "2026-12-23..2026-12-25"
+          ],
+          "url": "https://www.blackmt.com/conditions"
+        }
+      ],
+      "totals": {
+        "trails": 61
+      }
+    },
+    {
+      "id": "wildcat",
+      "name": "Wildcat",
+      "town": "Pinkham Notch (Gorham), NH",
+      "state": "NH",
+      "lat": 44.257712,
+      "lon": -71.23251,
+      "snocountryId": "603021",
+      "nws": {
+        "office": "GYX",
+        "x": 35,
+        "y": 79
+      },
+      "driveFromDefault": {
+        "minutes": 92,
+        "miles": 72
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.skiwildcat.com/",
+        "report": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "tickets": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx",
+        "map": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "mapPdf": {
+          "url": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/winter-2025-2026/20251226_WC_winter-trail_map_001.pdf",
+          "year": "2025–26",
+          "mb": 1.9
+        },
+        "hours": "https://www.skiwildcat.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": "2027-04-11"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 143,
+          "label": "Window, adult 18–64: $143 on weekends, holidays and vacation weeks, $110 other days ($88 Jan 25–29)",
+          "low": 110
+        },
+        "online": {
+          "price": 99,
+          "label": "Online, priced by date (store, Dec 21): $99 most days, $129 weekends, holidays, Christmas week and Presidents' week, $79 Jan 25–29. Tickets are limited and the price can rise closer to the day"
+        },
+        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Wildcat's online store as of Dec 21. The store sells tickets through Apr 11.",
+        "source": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": 110,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:30",
+              "price": 143,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25 for the storm"
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "To be confirmed after the storm",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:30",
+              "price": 143,
+              "tentative": true,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        }
+      ],
+      "deals": [],
+      "notices": [
+        {
+          "text": "Wildcat hasn't fully confirmed Dec 26: its Facebook page said Dec 23 it plans to reopen then, weather permitting, but its hours page still says TBA as of Dec 25. Check it before you go.",
+          "dates": [
+            "2026-12-26"
+          ],
+          "url": "https://www.skiwildcat.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+        },
+        {
+          "text": "As of Dec 22 the only way down from the top was for advanced skiers, and beginners had just the Snowbelt carpet.",
+          "dates": [
+            "2026-12-23",
+            "2026-12-26..2027-01-03"
+          ],
+          "url": "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+        }
+      ]
+    },
+    {
+      "id": "sugarloaf",
+      "name": "Sugarloaf",
+      "town": "Carrabassett Valley, ME",
+      "state": "ME",
+      "lat": 45.044823,
+      "lon": -70.314244,
+      "snocountryId": "207008",
+      "nws": {
+        "office": "GYX",
+        "x": 59,
+        "y": 121
+      },
+      "driveFromDefault": {
+        "minutes": 106,
+        "miles": 82
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.sugarloaf.com/",
+        "report": "https://www.sugarloaf.com/mountain-report",
+        "tickets": "https://www.sugarloaf.com/lift-tickets",
+        "store": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871",
+        "map": "https://www.sugarloaf.com/mountain-info#mountainmaps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/8ad2db78d3f78824464f9a42c6afb133aba85c31.pdf",
+          "year": "2026–27",
+          "mb": 2.6
+        }
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season (opened Nov 27)",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 150,
+          "label": "Window, adult: $150 regular rate"
+        },
+        "online": {
+          "price": 62,
+          "label": "Online, priced by date (store, Dec 21; adult 19–64): $62 most January and February midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26"
+        },
+        "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21. On the Ikon Pass, Mountain Collective and the New England Pass. New for 2026–27: snow tubing and a relocated beginner area at The Landing. Military tickets from $58",
+        "beginner": {
+          "name": "Beginner \"Amosland\" ticket",
+          "price": 45,
+          "covers": "the Snubber, Sawduster and Skidway lifts",
+          "dated": true,
+          "note": "A $70 mid-mountain ticket adds the Whiffletree and Double Runner lifts",
+          "source": "https://www.sugarloaf.com/lift-tickets/beginner",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.sugarloaf.com/lift-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "label": "Daily",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:50",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 44
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "sl-maine-canada",
+          "type": "discount",
+          "title": "Maine & Canada Day",
+          "summary": "$69 lift tickets on Wednesdays for Maine and Canadian residents, January to the end of the season (not February vacation week).",
+          "price": 69,
+          "audience": "all",
+          "requires": "maine-resident",
+          "days": [
+            3
+          ],
+          "dates": [
+            "2027-01-06..2027-05-02"
+          ],
+          "exclude": [
+            "2027-02-17"
+          ],
+          "url": "https://www.sugarloaf.com/lift-tickets/maine-and-canada-day"
+        }
+      ],
+      "notices": [
+        {
+          "text": "Delayed opening on Dec 25: Sugarloaf said lifts wouldn't start before noon while it checked the hill.",
+          "dates": [
+            "2026-12-25"
+          ],
+          "url": "https://www.sugarloaf.com/mountain-report"
+        }
+      ]
+    },
+    {
+      "id": "mcintyre",
+      "name": "McIntyre Ski Area",
+      "town": "Manchester, NH",
+      "state": "NH",
+      "lat": 43.004537,
+      "lon": -71.439033,
+      "snocountryId": "603015",
+      "nws": {
+        "office": "GYX",
+        "x": 39,
+        "y": 21
+      },
+      "driveFromDefault": {
+        "minutes": 119,
+        "miles": 125
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.mcintyreskiarea.com/",
+        "report": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+        "tickets": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+        "hours": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+        "map": "https://www.mcintyreskiarea.com/hours-mountain-report/trail-map/"
+      },
+      "season": {
+        "opening": "2026-12-26",
+        "openingNote": "McIntyre's site says it reopens Dec 26, after closing for the warm spell and the storm",
+        "closing": "2027-03-28",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 67,
+          "label": "Window, adult 18–64: $53 weekdays, $67 weekends and holidays",
+          "low": 53
+        },
+        "online": {
+          "price": 62,
+          "label": "Online ($5 less): $48 weekdays, $62 weekends and holidays; half day $40 / $54; night 4–9 PM $47 (Wed–Fri and weekends); One Great Rate 3:30–9 PM $75 on Saturdays, New Year's Eve and February vacation",
+          "low": 48
+        },
+        "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar. Indy Pass (2 days) and Freedom Pass partner. Uphill skinning isn't allowed.",
+        "beginner": {
+          "name": "Beginner Area ticket",
+          "price": 25,
+          "covers": "the two Beginner Area carpets",
+          "note": "Ages 4 and up. Online price; $30 in person. The one-time $5 card is extra",
+          "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+        "learn": {
+          "text": "$130 Learn to Ski/Ride (ages 8+): 1-hour group lesson, rentals and a beginner-area ticket",
+          "url": "https://www.mcintyreskiarea.com/lessons-programs/private-semi-private-lessons/"
+        }
+      },
+      "schedule": [
+        {
+          "days": [
+            0
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            1,
+            2
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25",
+            "2027-03-22..2027-03-25"
+          ],
+          "closed": true,
+          "label": "Closed"
+        },
+        {
+          "dates": [
+            "2026-12-26..2026-12-27",
+            "2027-01-01"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-30"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Holiday-week price assumed. Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window",
+              "est": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-31",
+            "2027-02-21"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-17..2027-01-18"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-14..2027-02-15"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "20:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "20:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-17..2027-02-19"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-22..2027-02-26"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Holiday-week price assumed. Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person",
+              "est": true
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals",
+              "est": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-15..2027-03-19",
+            "2027-03-26"
+          ],
+          "label": "Hours to be announced",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-27..2027-03-28"
+          ],
+          "label": "Hours to be announced",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-27"
+          ],
+          "label": "Hours to be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours say 4 PM, but its season calendar says 9 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-29"
+          ],
+          "label": "To be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show it closed on Dec 28 and 29, but its season calendar shows it open, so check first",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show it closed on Dec 28 and 29, but its season calendar shows it open, so check first",
+              "tentative": true
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show it closed on Dec 28 and 29, but its season calendar shows it open, so check first",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-04",
+            "2027-01-11",
+            "2027-01-25",
+            "2027-02-01",
+            "2027-02-08",
+            "2027-03-01",
+            "2027-03-08"
+          ],
+          "label": "Monday, open later",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "20:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window. The season calendar says open to 8 PM, though the ticket table ends the weekday ticket at 6 PM"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "bretton-woods",
+      "name": "Bretton Woods",
+      "town": "Bretton Woods, NH",
+      "state": "NH",
+      "lat": 44.254049,
+      "lon": -71.467963,
+      "snocountryId": "603005",
+      "nws": {
+        "office": "GYX",
+        "x": 28,
+        "y": 78
+      },
+      "driveFromDefault": {
+        "minutes": 118,
+        "miles": 93
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.brettonwoods.com/",
+        "report": "https://www.brettonwoods.com/snow-trail-report/",
+        "tickets": "https://store.brettonwoods.com/s/tickets",
+        "hours": "https://www.brettonwoods.com/hours/",
+        "map": "https://www.brettonwoods.com/plan-visit/maps/?map-id=2287",
+        "mapPdf": {
+          "url": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+          "year": "2026–27",
+          "mb": 15
+        }
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 174,
+          "low": 134,
+          "label": "Bought the same day: $134 Monday–Thursday, $174 Friday–Sunday and holidays ($5 more than ahead)"
+        },
+        "online": {
+          "price": 129,
+          "label": "Online, priced by date (store, Dec 21; adult 18–64): $129 Monday–Thursday, $169 Friday–Sunday, holidays and Presidents' week. The store sells dates through Mar 18 so far"
+        },
+        "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21. Not on Ikon or Epic; the White Mountain Superpass covers it, along with Cannon, Cranmore and Waterville Valley. Discounted military tickets are sold in the store",
+        "beginner": {
+          "name": "Learning Center Quad ticket",
+          "price": 45,
+          "covers": "the Learning Center Quad",
+          "dated": true,
+          "note": "Online price",
+          "source": "https://store.brettonwoods.com/s/tickets",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$239 Adult Learn to Ski or Ride (ages 13+): 2-hour lesson, learning-area ticket and rentals",
+          "url": "https://www.brettonwoods.com/experiences/alpine-ski/lessons/"
+        },
+        "source": "https://store.brettonwoods.com/s/tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "days": [
+            5,
+            6,
+            0
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-31",
+            "2027-01-18",
+            "2027-02-15..2027-02-18"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "label": "Christmas Day",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24"
+          ],
+          "label": "Shorter day for the storm; the gondola is closed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "bw-local-sun",
+          "type": "info",
+          "title": "Local Sundays",
+          "summary": "Discounted noon–4 PM tickets on Sundays, bought online, for full-time residents of Oxford County (ME), Coös, Carroll, Grafton and Belknap (NH), and Caledonia and Essex (VT). Not Dec 27, Jan 17 or Feb 14.",
+          "audience": "all",
+          "days": [
+            0
+          ],
+          "exclude": [
+            "2026-12-27",
+            "2027-01-17",
+            "2027-02-14"
+          ],
+          "url": "https://www.brettonwoods.com/offers/local-sundays/"
+        }
+      ]
+    },
+    {
+      "id": "loon",
+      "name": "Loon Mountain",
+      "town": "Lincoln, NH",
+      "state": "NH",
+      "lat": 44.049383,
+      "lon": -71.62949,
+      "snocountryId": "603014",
+      "nws": {
+        "office": "GYX",
+        "x": 24,
+        "y": 68
+      },
+      "driveFromDefault": {
+        "minutes": 127,
+        "miles": 91
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.loonmtn.com/",
+        "report": "https://www.loonmtn.com/mountain-report",
+        "tickets": "https://www.loonmtn.com/lift-tickets",
+        "store": "https://shop.loonmtn.com/s/tickets",
+        "map": "https://www.loonmtn.com/mountain-maps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/loon/f7600a6bb741283b28fcb04a7e1f065111f17fe6.pdf",
+          "mb": 8.2
+        }
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": null,
+          "label": "Window prices aren't published; the store's regular price is $159"
+        },
+        "online": {
+          "price": 91,
+          "label": "Online, priced by date (store, Dec 21; adult 19–64): $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March. Each date sells in price tiers, so the cheapest go first"
+        },
+        "other": "Afternoon tickets start at $18 (from noon, 1, 2 or 3 PM). Three-day weekend tickets from $109 a day, 3-packs $239 (restricted) or $349, military from $79. One-time $5 GO Card. The lifts close at different times, 3:30–3:55 PM. Each date's price on the planner comes from Loon's online store as of Dec 21. Ikon Pass holders must reserve their dates ahead. The New England Pass works here too.",
+        "beginner": {
+          "name": "Novice ticket",
+          "price": 45,
+          "covers": "the Kissin' Cousin Double, Timbertown Quad, and the Sarsaparilla and Little Sass carpets",
+          "dated": true,
+          "note": "A limited number are sold each day. $45 early and late season, $62 midweek, $72 weekends and holidays",
+          "source": "https://www.loonmtn.com/lift-tickets/novice-ticket",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "From $115 Intro package (ages 14+): half-day lesson, novice ticket and rentals",
+          "url": "https://www.loonmtn.com/lessons"
+        },
+        "source": "https://www.loonmtn.com/lift-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:55",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 60
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:55",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 60
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:55",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 60
+            }
+          ]
+        }
+      ],
+      "deals": [],
+      "notices": [
+        {
+          "text": "For Dec 24, Loon planned to run only the gondola and the Sarsaparilla carpet because of the rain.",
+          "dates": [
+            "2026-12-24"
+          ],
+          "url": "https://www.loonmtn.com/mountain-report"
+        }
+      ],
+      "totals": {
+        "lifts": 13
+      }
+    },
+    {
+      "id": "gunstock",
+      "name": "Gunstock",
+      "town": "Gilford, NH",
+      "state": "NH",
+      "lat": 43.538427,
+      "lon": -71.369247,
+      "snocountryId": "603009",
+      "nws": {
+        "office": "GYX",
+        "x": 37,
+        "y": 46
+      },
+      "driveFromDefault": {
+        "minutes": 129,
+        "miles": 110
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.gunstock.com/",
+        "report": "https://www.gunstock.com/winter/snow-report/",
+        "tickets": "https://www.gunstock.com/winter/tickets-passes/",
+        "night": "https://www.gunstock.com/winter/night-sessions/",
+        "map": "https://www.gunstock.com/winter/trail-map/",
+        "mapPdf": {
+          "url": "https://www.gunstock.com/upload/photos/page_140_trailmap_winter19.pdf",
+          "year": "2019",
+          "mb": 2.5
+        },
+        "hours": "https://www.gunstock.com/discover/hours-of-operation/"
+      },
+      "season": {
+        "opening": "2026-12-23",
+        "openingNote": "Opens Dec 23 for its 90th season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 114,
+          "label": "Adult 30–59: $99 midweek, $114 weekends and holidays (ages 18–29: $79 / $93)",
+          "low": 99
+        },
+        "online": {
+          "price": 114,
+          "label": "Same prices online; buy ahead, since Gunstock caps daily sales and can sell out",
+          "low": 99
+        },
+        "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Tickets can't be refunded, and Saturday lots can fill by 9–10 AM.",
+        "learn": {
+          "text": "$165 Intro to Ski & Ride (ages 8+): 2-hour lesson, full-day lower-mountain ticket and rentals. Friday to Sunday, holidays and vacation weeks, 10 AM and 1:30 PM",
+          "url": "https://www.gunstock.com/winter/lessons/group-lessons/"
+        },
+        "source": "https://www.gunstock.com/winter/tickets-passes/"
+      },
+      "schedule": [
+        {
+          "days": [
+            1
+          ],
+          "label": "Monday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 99,
+              "priceNote": "Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "label": "Tue–Thu",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "20:00",
+              "price": 99,
+              "priceNote": "Includes night skiing. Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            5
+          ],
+          "label": "Friday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "21:00",
+              "price": 99,
+              "priceNote": "Includes night skiing. Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "21:00",
+              "price": 114,
+              "priceNote": "Includes night skiing. Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": 114,
+              "priceNote": "Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-18",
+            "2027-02-15..2027-02-19"
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": 114,
+              "est": true,
+              "priceNote": "Holiday price; hours not posted for holidays, weekend day hours shown"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-23..2027-03-13"
+          ],
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "add": true,
+          "label": "Night skiing",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "20:00",
+              "night": true,
+              "price": 52,
+              "priceNote": "Night-only ticket, rentals included"
+            }
+          ],
+          "exclude": [
+            "2026-12-26..2027-01-01",
+            "2027-02-15..2027-02-19"
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-23..2027-03-13"
+          ],
+          "days": [
+            5,
+            6
+          ],
+          "add": true,
+          "label": "Night skiing",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "21:00",
+              "night": true,
+              "price": 69,
+              "priceNote": "Night-only ticket, rentals included"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-01",
+            "2027-02-15..2027-02-19"
+          ],
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "add": true,
+          "label": "Holiday night",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "20:00",
+              "night": true,
+              "price": 69,
+              "priceNote": "Holiday night-only ticket, rentals included"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25 for the storm"
+        },
+        {
+          "dates": [
+            "2026-12-23"
+          ],
+          "label": "Opening day",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 99
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 114,
+              "priceNote": "Lifts 9 AM–4 PM; no night skiing announced"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "gs-belknap",
+          "type": "info",
+          "title": "$50 for Belknap County residents",
+          "summary": "Full-day tickets for $50 at any age, Sunday to Friday, for residents of Belknap County (NH) with a New Hampshire ID. Buy in person. Not Dec 27–Jan 1, Jan 17–18 or Feb 14–21.",
+          "audience": "all",
+          "url": "https://www.gunstock.com/community/belknap-county-residents/",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "exclude": [
+            "2026-12-27..2027-01-01",
+            "2027-01-17..2027-01-18",
+            "2027-02-14..2027-02-21"
+          ]
+        }
+      ],
+      "hoursTentative": "Gunstock posts lift hours day by day in its snow report. From Dec 27 on, the hours here follow last season's listing, and night skiing hadn't started as of Dec 23."
+    },
+    {
+      "id": "cannon",
+      "name": "Cannon Mountain",
+      "town": "Franconia, NH",
+      "state": "NH",
+      "lat": 44.170843,
+      "lon": -71.698878,
+      "snocountryId": "603006",
+      "nws": {
+        "office": "GYX",
+        "x": 21,
+        "y": 73
+      },
+      "driveFromDefault": {
+        "minutes": 129,
+        "miles": 101
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.cannonmt.com/",
+        "report": "https://www.cannonmt.com/mountain-report",
+        "tickets": "https://www.cannonmt.com/tickets",
+        "hours": "https://www.cannonmt.com/hours",
+        "store": "https://estore.cannonmt.com/",
+        "map": "https://www.cannonmt.com/trail-map"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 139,
+          "label": "Window, adult: $124 off-peak, $139 peak ($20 more than online)",
+          "low": 124
+        },
+        "online": {
+          "price": 104,
+          "label": "Online (store, Dec 21): $104 off-peak, $119 peak (weekends Dec 26–Mar 7, March Saturdays, holidays), $84 from Mar 29"
+        },
+        "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21. The aerial tram has retired and won't run this winter. Indy Pass accepted (the 2026–27 pass is sold out).",
+        "beginner": {
+          "name": "Tuckerbrook Family Area ticket",
+          "price": 59,
+          "covers": "the three lifts and 14 easy trails at Tuckerbrook",
+          "prices": [
+            {
+              "price": 64,
+              "dates": [
+                "2026-12-26..2027-01-03",
+                "2027-01-09..2027-01-10",
+                "2027-01-16..2027-01-18",
+                "2027-01-23..2027-01-24",
+                "2027-01-30..2027-01-31",
+                "2027-02-06..2027-02-07",
+                "2027-02-13..2027-02-21",
+                "2027-02-27..2027-02-28",
+                "2027-03-06..2027-03-07",
+                "2027-03-13",
+                "2027-03-20",
+                "2027-03-27"
+              ]
+            }
+          ],
+          "note": "Online price, $10 more at the window. $59 off-peak, $64 peak",
+          "source": "https://www.cannonmt.com/tickets",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.cannonmt.com/tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 104,
+              "priceNote": "Online off-peak price; $20 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 119,
+              "priceNote": "Online peak price; $20 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 119,
+              "priceNote": "Online peak price; $20 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 119,
+              "priceNote": "Online peak price; $20 more at the window"
+            }
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 for the storm"
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Christmas Day"
+        }
+      ],
+      "deals": [
+        {
+          "id": "cn-nh-wed",
+          "type": "info",
+          "title": "NH Resident Wednesdays",
+          "summary": "$54 lift tickets on off-peak Wednesdays for New Hampshire residents (plus a $5 RFID card).",
+          "audience": "all",
+          "days": [
+            3
+          ],
+          "exclude": [
+            "2026-12-30",
+            "2027-02-17"
+          ],
+          "url": "https://www.cannonmt.com/tickets"
+        },
+        {
+          "id": "cn-packs",
+          "type": "info",
+          "title": "Ticket packs on sale",
+          "summary": "Any-Day 2 Pack $209 or Mid-Week 3 Pack $199, RFID card included. Sale ends Jan 3.",
+          "audience": "all",
+          "dates": [
+            "2026-12-23..2027-01-03"
+          ],
+          "url": "https://www.cannonmt.com/tickets"
+        }
+      ],
+      "notices": [
+        {
+          "text": "The Tuckerbrook learning area wasn't open yet as of Dec 23, so check before you buy its ticket. The Brookside triple, also good for learning, was running.",
+          "dates": [
+            "2026-12-23..2027-01-03"
+          ],
+          "url": "https://www.cannonmt.com/hours"
+        }
+      ]
+    },
+    {
+      "id": "waterville-valley",
+      "name": "Waterville Valley",
+      "town": "Waterville Valley, NH",
+      "state": "NH",
+      "lat": 43.962302,
+      "lon": -71.540909,
+      "snocountryId": "603001",
+      "nws": {
+        "office": "GYX",
+        "x": 28,
+        "y": 64
+      },
+      "driveFromDefault": {
+        "minutes": 161,
+        "miles": 120
+      },
+      "winterRoad": {
+        "lat": 43.86,
+        "lon": -71.637,
+        "minutes": 18,
+        "miles": 11.6
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.waterville.com/",
+        "report": "https://www.waterville.com/snow-report-maps",
+        "tickets": "https://www.waterville.com/lift-tickets",
+        "hours": "https://www.waterville.com/hours-of-operation",
+        "store": "https://shop2.waterville.com/lifttickets",
+        "map": "https://www.waterville.com/snow-report-maps"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": "2027-04-10"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 149,
+          "est": true,
+          "label": "Window price isn't published; about $149, worked out from the store's \"save\" percentages"
+        },
+        "online": {
+          "price": 92,
+          "label": "Online, priced by date (store, Dec 21; adult 18–64): $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29"
+        },
+        "other": "Night skiing 4–8 PM Thursday to Saturday from Jan 21: $25, or included with a full-day Friday or Saturday ticket. Thursday college nights are $20 for ages 18–29 or with a college ID. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10. Indy Pass accepted with no blackouts; the White Mountain Superpass works here too. Rentals are $62 for ages 13 and up. The rental shop's posted hours are weekends only, so call (603) 236-8311 before a weekday trip. Triple Play passes give three days for $309, or $229 on non-holiday weekdays. Half-day tickets are sold at the window from 12:25 PM (price not posted). First-timer group lessons run on weekends, in holiday weeks and on some other days, per the store's lesson calendar",
+        "beginner": {
+          "name": "Lower Mountain ticket",
+          "price": null,
+          "covers": "the lower-mountain lifts",
+          "note": "Sold only at the ticket window, and the price isn't posted",
+          "source": "https://www.waterville.com/lift-tickets",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.waterville.com/lift-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            0
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "days": [
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-21..2026-12-25"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26",
+            "2027-01-02",
+            "2027-01-09"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-08",
+            "2027-01-15",
+            "2027-03-19",
+            "2027-03-21",
+            "2027-03-26",
+            "2027-03-28",
+            "2027-04-02",
+            "2027-04-04",
+            "2027-04-09"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-17",
+            "2027-02-14"
+          ],
+          "label": "Night skiing",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Waterville's pages disagree about this night, so check first",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-20",
+            "2027-03-27",
+            "2027-04-03",
+            "2027-04-10"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "17:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-16"
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Waterville's pages disagree about this night, so check first",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-21",
+            "2027-01-28",
+            "2027-02-04",
+            "2027-02-11",
+            "2027-02-18",
+            "2027-02-25",
+            "2027-03-04"
+          ],
+          "add": true,
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "price": 25,
+              "night": true,
+              "priceNote": "College night: $20 for ages 18–29 or with a college ID, bought in person"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25 for the storm"
+        }
+      ],
+      "deals": [],
+      "hoursTentative": "Waterville's hours page and snow report say the lifts stop at 3:30 PM, so that's shown here. Its ticket store says 4 PM."
+    },
+    {
+      "id": "big-moose",
+      "name": "Big Moose Mountain",
+      "town": "Greenville (Big Moose Twp), ME",
+      "state": "ME",
+      "lat": 45.503103,
+      "lon": -69.702898,
+      "snocountryId": "207010",
+      "nws": {
+        "office": "CAR",
+        "x": 30,
+        "y": 101
+      },
+      "driveFromDefault": {
+        "minutes": 158,
+        "miles": 142
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://skibigmoose.com/",
+        "report": "https://skibigmoose.com/trail-report-1",
+        "tickets": "https://skibigmoose.com/ticket-and-pricing",
+        "hours": "https://skibigmoose.com/",
+        "map": "https://skibigmoose.com/trail-map"
+      },
+      "season": {
+        "opening": "2026-12-19",
+        "openingNote": "Opened Dec 19. Closed for the storm; its schedule shows Dec 26 closed, Dec 27–28 to be decided and daily 9–4 from Dec 29",
+        "closing": null,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 50,
+          "label": "Adult lift ticket (no half-day tickets)"
+        },
+        "online": {
+          "price": 45,
+          "label": "Order online ahead to save $5"
+        },
+        "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Usually open Wed, Sat and Sun 9–4, and daily 9–4 from Dec 27 to Jan 3. Its schedule lists Dec 26 as TBD and leaves out Dec 24 and 25. Reserve cat rides up to 72 hours ahead. Its home page says 9–4, but the trail report says the lifts stop at 3:45 PM",
+        "beginner": {
+          "name": "Beginner lift ticket",
+          "price": 10,
+          "covers": "the beginner conveyor lift",
+          "note": "What you pay can go toward a full ticket",
+          "source": "https://skibigmoose.com/ticket-and-pricing",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$75 first-timer group lesson with rentals and the beginner lift, weekends",
+          "url": "https://skibigmoose.com/ski-%26-snowboard-school"
+        },
+        "source": "https://skibigmoose.com/ticket-and-pricing"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            0,
+            6
+          ],
+          "label": "Wed, Sat and Sun",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-27..2027-01-03"
+          ],
+          "label": "Holiday week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "closed": true,
+          "label": "Closed Dec 26 after the storm"
+        },
+        {
+          "dates": [
+            "2026-12-27..2026-12-28"
+          ],
+          "label": "To be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "tentative": true,
+              "priceNote": "Online price; $50 at the window. The hill's schedule lists this day as TBD"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "bmo-dec23",
+          "type": "special",
+          "title": "$26 Wednesday",
+          "summary": "$26 lift tickets and $26 rentals on Wednesday, Dec 23.",
+          "price": 26,
+          "audience": "all",
+          "dates": [
+            "2026-12-23"
+          ],
+          "url": "https://skibigmoose.com/"
+        },
+        {
+          "id": "bmo-ten",
+          "type": "info",
+          "title": "10 tickets for $350",
+          "summary": "Ten days of skiing or cat rides, good through Dec 31, 2027. Ten cat rides alone cost $250.",
+          "audience": "all",
+          "url": "https://skibigmoose.com/"
+        }
+      ],
+      "totals": {
+        "trails": 28
+      }
+    },
+    {
+      "id": "mt-jefferson",
+      "name": "Mt. Jefferson Ski Area",
+      "town": "Lee, ME",
+      "state": "ME",
+      "lat": 45.3539,
+      "lon": -68.2827,
+      "nws": {
+        "office": "CAR",
+        "x": 77,
+        "y": 103
+      },
+      "driveFromDefault": {
+        "minutes": 164,
+        "miles": 170
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://skimtjefferson.com/",
+        "report": "https://skimtjefferson.com/",
+        "tickets": "https://skimtjefferson.com/",
+        "map": "https://skimap.org/skimaps/view/28667",
+        "mapNote": "Trail map is the 2019 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "No 2026–27 opening day posted. The area has been for sale since August; in September the owner said he'd open for skiing and tubing this winter if it didn't sell. Natural snow only (last season started Jan 31), so call (207) 738-2377 before you go",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 30,
+          "label": "Daily lift ticket (2025–26 rate; 2026–27 prices not posted)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online prices found"
+        },
+        "other": "Two-hour tubing $25 and rental package $30 (2025–26). T-bar hill with no snowmaking. The hours shown are from an undated Maine tourism listing; not in the conditions feed, so check before you go.",
+        "source": "https://unofficialnetworks.com/2025/11/17/mt-jefferson-price-reduction/"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4
+          ],
+          "label": "Wed and Thu",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "12:00",
+              "end": "19:00",
+              "price": 30,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Last posted rate"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 30,
+              "tentative": true,
+              "priceNote": "Last posted rate"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "big-rock",
+      "name": "Big Rock Mountain",
+      "town": "Mars Hill, ME",
+      "state": "ME",
+      "lat": 46.524551,
+      "lon": -67.822301,
+      "snocountryId": "207014",
+      "nws": {
+        "office": "CAR",
+        "x": 81,
+        "y": 160
+      },
+      "driveFromDefault": {
+        "minutes": 240,
+        "miles": 255
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://bigrockmaine.com/",
+        "report": "https://bigrockmaine.com/mountain/trail-report/",
+        "tickets": "https://bigrockmaine.com/plan-your-visit/tickets-passes/",
+        "hours": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
+        "store": "https://estore.bigrockmaine.com/products/lift-tickets-1",
+        "map": "https://bigrockmaine.com/wp-content/uploads/2026/09/Big-Rock_Trail-Map_Web-scaled.jpg"
+      },
+      "season": {
+        "opening": "2026-12-26",
+        "openingNote": "Dec 26 is tentative. Big Rock said Dec 24 it would be a late start, most likely 11 AM or noon, with the triple chair and magic carpet first",
+        "closing": null,
+        "openingTentative": true,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 65,
+          "label": "Window, adult 18+: $65 day on weekends, holidays and vacation weeks; $50 Wed–Fri 2–8 PM; $50 half day from noon",
+          "low": 50
+        },
+        "online": {
+          "price": 60,
+          "label": "Online store: $60 day, $45 Wed–Fri afternoon and night, $45 half day",
+          "low": 45
+        },
+        "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15 ($13 online). Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday. Indy Pass accepted with no blackouts. Four-visit pack $200, or $160 under 18. No tubing this winter, though Google still lists it.",
+        "beginner": {
+          "name": "Magic Carpet ticket",
+          "price": 15,
+          "covers": "the carpet in the beginner area",
+          "note": "$13 online. A $35 lower-mountain ticket ($32 online) adds the triple chair",
+          "source": "https://estore.bigrockmaine.com/products/lift-tickets-1",
+          "checked": "2026-12-22"
+        },
+        "source": "https://estore.bigrockmaine.com/products/lift-tickets-1"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "14:00",
+              "end": "20:00",
+              "price": 45,
+              "night": true,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 60,
+              "priceNote": "Online price; $65 at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday and vacation week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 60,
+              "priceNote": "Online price; $65 at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "Opening day, late start",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 60,
+              "tentative": true,
+              "priceNote": "Online price; $65 at the window. The start could be noon"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 45,
+              "tentative": true,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        }
+      ],
+      "deals": [],
+      "totals": {
+        "trails": 26,
+        "lifts": 4
+      },
+      "notices": [
+        {
+          "text": "Dec 26 is tentative, with a late start (most likely 11 AM or noon). The triple chair and magic carpet open first; the top probably not before Monday, Dec 28. Big Rock promised updates on Facebook on Dec 25 and early Dec 26.",
+          "dates": [
+            "2026-12-25..2026-12-27"
+          ],
+          "url": "https://www.facebook.com/BigRockMaine/"
+        }
+      ]
+    },
+    {
+      "id": "quoggy-jo",
+      "name": "Quoggy Jo Ski Center",
+      "town": "Presque Isle, ME",
+      "state": "ME",
+      "lat": 46.7226,
+      "lon": -67.9291,
+      "nws": {
+        "office": "CAR",
+        "x": 76,
+        "y": 168
+      },
+      "driveFromDefault": {
+        "minutes": 259,
+        "miles": 273
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.skiquoggyjo.org/",
+        "report": "https://www.skiquoggyjo.org/",
+        "tickets": "https://www.skiquoggyjo.org/category/tickets"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Its tentative Dec 19 opening passed with no sign that it opened, and there's no new day. Its after-school program is set to start Jan 11. Volunteer-run, so call (207) 762-7140 before you go",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 25,
+          "label": "All ages, from $25 a day"
+        },
+        "online": {
+          "price": null,
+          "label": "The online shop lists a $30 Lift Day Pass and a $20 day pass without saying which days each covers"
+        },
+        "other": "Rentals $20 more. Non-profit, family hill run by the Quoggy Jo Ski Club; not in the conditions feed, so check its ski report before you go. Five-visit punch card $100.",
+        "source": "https://www.skiquoggyjo.org/"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 25,
+              "priceNote": "All ages"
+            }
+          ]
+        },
+        {
+          "days": [
+            3
+          ],
+          "label": "Wednesday night",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "price": 25,
+              "night": true,
+              "est": true,
+              "priceNote": "Night price not posted; day price shown"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-18",
+            "2027-02-15"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 25,
+              "priceNote": "All ages"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "lonesome-pine",
+      "name": "Lonesome Pine Trails",
+      "town": "Fort Kent, ME",
+      "state": "ME",
+      "lat": 47.2458,
+      "lon": -68.5946,
+      "nws": {
+        "office": "CAR",
+        "x": 50,
+        "y": 188
+      },
+      "driveFromDefault": {
+        "minutes": 298,
+        "miles": 294
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://www.lonesomepines.org/",
+        "report": "https://www.facebook.com/profile.php?id=100063452446756",
+        "tickets": "https://www.lonesomepines.org/rentals",
+        "map": "https://www.lonesomepines.org/lonesome-pine-trails"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "No opening day posted, and we can't confirm it has opened. It posted Dec 23 that the T-bar was turning, but not whether that was for the public. Call the lodge at (207) 834-5202 first",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 40,
+          "label": "Adult: $40 full day, $30 half day or evening (last posted rates)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online lift tickets"
+        },
+        "other": "Students $30 full day / $20 half day; pre-K and under free. New England Ski History also lists $40 for this season, and a $299 season pass. New England's northernmost ski area, with a T-bar and three lit trails for night skiing. Full ski rental set $33 adult or $26 child, helmet $5 (from a 2023 price sheet).",
+        "source": "https://www.lonesomepines.org/rentals"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            5
+          ],
+          "label": "Wed and Fri",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "15:00",
+              "end": "20:00",
+              "price": 30,
+              "night": true,
+              "priceNote": "Half-day/evening rate"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "20:00",
+              "price": 40,
+              "priceNote": "Full-day rate; lights on in the evening"
+            },
+            {
+              "name": "Evening",
+              "start": "15:00",
+              "end": "20:00",
+              "price": 30,
+              "night": true,
+              "est": true,
+              "priceNote": "Half-day/evening rate; when the evening ticket starts isn't posted"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 40
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-31",
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "School vacation",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 40,
+              "tentative": true,
+              "priceNote": "School-vacation hours; vacation dates assumed"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24"
+          ],
+          "label": "Christmas Eve",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "14:00",
+              "price": 40,
+              "est": true,
+              "priceNote": "Short day; price not posted, full-day rate shown"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "closed": true,
+          "label": "Christmas"
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-18"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 40
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "abenaki",
+      "name": "Abenaki Ski Area",
+      "town": "Wolfeboro, NH",
+      "state": "NH",
+      "lat": 43.6097,
+      "lon": -71.2302,
+      "nws": {
+        "office": "GYX",
+        "x": 41,
+        "y": 50
+      },
+      "driveFromDefault": {
+        "minutes": 107,
+        "miles": 82
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
+        "report": "https://www.facebook.com/AbenakiPopWhalen",
+        "tickets": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+        "hours": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+        "map": "https://www.wolfeboronh.us/ImageRepository/Document?documentID=1017"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "The town's page says tentatively Dec 26, but a Dec 22 Facebook post says snowmaking is struggling and an opening date will come soon, so don't count on Dec 26. Call (603) 569-5639 or check Facebook",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 30,
+          "label": "Non-resident day pass: $20 weekdays, $30 weekends, holidays and vacation weeks (Wolfeboro residents $10 / $15)",
+          "low": 20
+        },
+        "online": {
+          "price": null,
+          "label": "Day passes are sold at the base lodge"
+        },
+        "other": "Kiddie tow $5. Season passes $75–200 ($275–400 family). Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; cheap rentals and snacks this season. Bring leather gloves for the fast rope tow (the lodge sells them). December and February vacation-week hours are still to be announced.",
+        "beginner": {
+          "name": "Kiddie tow pass",
+          "price": 5,
+          "covers": "the kiddie rope tow",
+          "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+          "checked": "2026-12-22"
+        },
+        "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "16:00",
+              "end": "19:00",
+              "price": 20,
+              "night": true,
+              "priceNote": "Non-resident weekday pass"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day & night",
+              "start": "11:00",
+              "end": "19:00",
+              "price": 30,
+              "night": true,
+              "priceNote": "Non-resident weekend pass"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "18:00",
+              "price": 30,
+              "priceNote": "Non-resident weekend pass"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-31"
+          ],
+          "label": "New Year's Eve",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "17:00",
+              "price": 30,
+              "priceNote": "Non-resident holiday pass"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-18",
+            "2027-02-15"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day & night",
+              "start": "11:00",
+              "end": "19:00",
+              "price": 30,
+              "night": true,
+              "priceNote": "Non-resident holiday pass"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "mt-eustis",
+      "name": "Mt. Eustis Ski Hill",
+      "town": "Littleton, NH",
+      "state": "NH",
+      "lat": 44.2968,
+      "lon": -71.775,
+      "nws": {
+        "office": "GYX",
+        "x": 17,
+        "y": 78
+      },
+      "driveFromDefault": {
+        "minutes": 130,
+        "miles": 101
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.mteustis.org/",
+        "report": "https://www.mteustis.org/snow-report",
+        "tickets": "https://www.mteustis.org/experience"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Volunteer-run rope tow on natural snow. On Dec 22 it still needed more snow for a base; it will announce opening on Facebook and its website",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 5,
+          "label": "Skiing is free; $5 suggested donation for a day"
+        },
+        "online": {
+          "price": null,
+          "label": "No tickets; everyone signs a waiver online first"
+        },
+        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers. No snowmaking, so the season can be short: Jan 7 to Mar 4 last winter.",
+        "source": "https://www.mteustis.org/experience"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri nights",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "17:00",
+              "end": "20:00",
+              "price": 5,
+              "night": true,
+              "priceNote": "Suggested donation; skiing is free"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday morning",
+          "sessions": [
+            {
+              "name": "Morning",
+              "start": "10:00",
+              "end": "14:00",
+              "price": 5,
+              "priceNote": "Suggested donation; skiing is free"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "kanc",
+      "name": "Kanc Recreation Area",
+      "town": "Lincoln, NH",
+      "state": "NH",
+      "lat": 44.0537,
+      "lon": -71.6629,
+      "nws": {
+        "office": "GYX",
+        "x": 23,
+        "y": 68
+      },
+      "driveFromDefault": {
+        "minutes": 129,
+        "miles": 92
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.lincolnnh.gov/1532/Recreation",
+        "report": "https://www.lincolnnh.gov/1532/Recreation",
+        "tickets": "https://linwood.recdesk.com/Community/Membership",
+        "map": "https://skimap.org/skimaps/view/24415",
+        "mapNote": "Trail map is the 2022 copy on Skimap.org",
+        "hours": "https://www.lincolnnh.gov/1532/Recreation"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "It won't open Dec 26 as hoped, and has no firm day yet; it said Dec 22 it would post one soon. Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958; news goes on Facebook",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 40,
+          "label": "Non-resident day ticket: $40 last season (residents $5)"
+        },
+        "online": {
+          "price": 39,
+          "label": "Online this season, non-residents: $39 a day, $29 after school or in the evening, five visits $195 (Lincoln and Woodstock residents $4, $2 and $23)"
+        },
+        "other": "Season pass pre-sale through Jan 1: $100, or $250 for a family (residents $30 / $75). Town-owned hill with a fast rope tow on a 221 ft slope, snowmaking and lights, plus an unlifted novice slope and a sledding hill. Hours are from the 2025–26 flyer, which also lists 10 AM–4 PM in vacation weeks; it stays closed below 10°F or in heavy rain. Weekend hot dog lunches 12–12:30.",
+        "source": "https://linwood.recdesk.com/Community/Membership/Detail?membershipId=469"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Mon–Thu",
+          "sessions": [
+            {
+              "name": "After school",
+              "start": "15:00",
+              "end": "17:00",
+              "price": 29,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            }
+          ]
+        },
+        {
+          "days": [
+            5
+          ],
+          "label": "Friday night",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "19:00",
+              "end": "21:00",
+              "price": 29,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "15:00",
+              "price": 39,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            },
+            {
+              "name": "Night",
+              "start": "19:00",
+              "end": "21:00",
+              "price": 29,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "15:00",
+              "price": 39,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2027-01-01"
+          ],
+          "label": "December vacation week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 39,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-22..2027-02-26"
+          ],
+          "label": "February vacation week (dates assumed)",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 39,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            },
+            {
+              "name": "Night",
+              "start": "19:00",
+              "end": "21:00",
+              "price": 29,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Non-resident price online this season; hours are from the 2025–26 flyer"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "red-hill",
+      "name": "Red Hill Ski Club",
+      "town": "Moultonborough, NH",
+      "state": "NH",
+      "lat": 43.7493,
+      "lon": -71.4161,
+      "nws": {
+        "office": "GYX",
+        "x": 33,
+        "y": 55
+      },
+      "driveFromDefault": {
+        "minutes": 111,
+        "miles": 87
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+        "report": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+        "tickets": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+        "map": "https://skimap.org/skimaps/view/7984",
+        "mapNote": "Trail map is the 2014 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when volunteers are there (recent seasons opened mid-January to early February). Days are posted on Facebook; email SkiRedHill@gmail.com",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": null,
+          "label": "Members only: season membership about $25 (2024–26), sold at the lodge or by mail"
+        },
+        "online": {
+          "price": null,
+          "label": "Join the club for a season membership"
+        },
+        "other": "One 686 ft rope tow on Sheridan Road, run by volunteers, on about 12 acres. No lessons or rentals, and the lodge has no running water. The Saturday hours come from a past Facebook post.",
+        "source": "https://newenglandskihistory.com/NewHampshire/redhilloutingclub.php"
+      },
+      "schedule": [
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday (when announced)",
+          "sessions": [
+            {
+              "name": "Members",
+              "start": "10:00",
+              "end": "13:30",
+              "price": null,
+              "tentative": true,
+              "priceNote": "Members only"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "mt-prospect",
+      "name": "Mount Prospect Ski Tow",
+      "town": "Lancaster, NH",
+      "state": "NH",
+      "lat": 44.4556,
+      "lon": -71.5736,
+      "nws": {
+        "office": "GYX",
+        "x": 22,
+        "y": 87
+      },
+      "driveFromDefault": {
+        "minutes": 113,
+        "miles": 88
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/",
+        "report": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/",
+        "tickets": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/"
+      },
+      "season": {
+        "opening": null,
+        "closing": null,
+        "openingNote": "The volunteer tow last ran in March 2021, and the club hasn't announced anything for 2026–27. Its newest Facebook post about running (February 2022) said it was taking a year off",
+        "closedForSeason": true,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 7,
+          "label": "Suggested donation: $7 adults, $5 children (last posted, 2017)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online tickets"
+        },
+        "other": "Natural snow only; it ran weekend afternoons when it last operated. Bring insulated leather gloves for the tow.",
+        "source": "https://en.wikipedia.org/wiki/Mount_Prospect_Ski_Tow"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend afternoons",
+          "sessions": [
+            {
+              "name": "Afternoon",
+              "start": null,
+              "end": null,
+              "price": 7,
+              "est": true,
+              "tentative": true,
+              "priceNote": "Suggested donation when it last ran"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "pinnacle",
+      "name": "Pinnacle Ski Club",
+      "town": "Pittsfield, ME",
+      "state": "ME",
+      "lat": 44.7957,
+      "lon": -69.3888,
+      "nws": {
+        "office": "GYX",
+        "x": 91,
+        "y": 115
+      },
+      "driveFromDefault": {
+        "minutes": 76,
+        "miles": 77
+      },
+      "lastChecked": "2026-12-23",
+      "links": {
+        "site": "https://www.pinnacleskiclub.com/",
+        "report": "https://www.pinnacleskiclub.com/",
+        "tickets": "https://www.pinnacleskiclub.com/",
+        "hours": "https://www.pinnacleskiclub.com/",
+        "map": "https://skimap.org/skimaps/view/20926",
+        "mapNote": "Trail map is the 2021 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Volunteer club hill with two rope tows on natural snow; it opens when snow allows. Check the club's Facebook page, call (207) 355-5906 or email pittsfieldpinnacle@gmail.com before going",
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 20,
+          "label": "Day pass: $20 single, $50 family"
+        },
+        "online": {
+          "price": null,
+          "label": "No online tickets"
+        },
+        "other": "Season membership $40 single or $100 family, with free lessons; members are expected to give 10 volunteer hours. Night skiing under lights. Posted hours differ: the club's site says Fri 6–9 PM and weekends 10 AM–4 PM, the town's listing says Wed–Fri 6–8 PM and weekends noon–4 PM. The planner uses the club's hours.",
+        "source": "https://www.pinnacleskiclub.com/"
+      },
+      "schedule": [
+        {
+          "days": [
+            5
+          ],
+          "label": "Friday night",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "18:00",
+              "end": "21:00",
+              "price": 20,
+              "night": true,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 20,
+              "tentative": true
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "eaton-mountain",
+      "name": "Eaton Mountain",
+      "town": "Skowhegan, ME",
+      "state": "ME",
+      "lat": 44.7655,
+      "lon": -69.6225,
+      "nws": {
+        "office": "GYX",
+        "x": 84,
+        "y": 112
+      },
+      "driveFromDefault": {
+        "minutes": 79,
+        "miles": 74
+      },
+      "lastChecked": "2026-12-22",
+      "links": {
+        "site": "https://mainstreetskowhegan.org/eaton-mountain/",
+        "report": "https://mainstreetskowhegan.org/eaton-mountain/",
+        "tickets": "https://mainstreetskowhegan.org/eaton-mountain/",
+        "map": "https://skimap.org/skimaps/view/17775",
+        "mapNote": "Trail map is the 2015 copy on Skimap.org"
+      },
+      "season": {
+        "opening": null,
+        "closing": null,
+        "openingNote": "Eaton didn't run in 2025–26 and hasn't announced anything for 2026–27. In November 2025 the owners said they were making repairs toward an eventual reopening",
+        "closedForSeason": true,
+        "checked": "2026-12-25"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": null,
+          "label": "No prices posted while it's closed"
+        },
+        "online": {
+          "price": null,
+          "label": "No online tickets"
+        },
+        "other": "Listed so it's on the map if it reopens; no hours are posted.",
+        "source": "https://mainstreetskowhegan.org/eaton-mountain/"
+      },
+      "schedule": [],
+      "deals": []
+    }
+  ]
+}
