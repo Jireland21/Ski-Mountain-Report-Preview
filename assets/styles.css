@@ -791,10 +791,21 @@ dialog.sheet::backdrop { background: rgba(16, 47, 64, .45); }
 @media (max-width: 899px) {
   .mlist .link-btn { left: 16px; top: calc(50% + 1px); width: 80px; }
   #map-toggle {
-    display: flex; justify-content: center; align-items: center; gap: 8px;
-    width: 100%; min-height: 44px; color: var(--ink); background: var(--teal-soft);
-    border: 0; border-bottom: 1px solid var(--line); font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: min(230px, calc(100% - 32px)); min-height: 48px; margin: 12px auto 6px;
+    color: white; background: var(--ink); font-size: 16px; font-weight: 700;
+    border: 2px solid var(--ink); border-radius: 28px;
+    box-shadow: 0 3px 8px #102f4026;
   }
+  #map-toggle .ic { width: 22px; height: 22px; color: #ffae7f; }
+  #map-toggle::after {
+    content: ""; width: 8px; height: 8px; margin: 0 0 4px 6px;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  #map-toggle[aria-expanded="true"] { background: white; color: var(--ink); }
+  #map-toggle[aria-expanded="true"] .ic { color: var(--teal); }
+  #map-toggle[aria-expanded="true"]::after { transform: rotate(225deg); margin-block: 4px 0; }
+  #map-toggle:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
   #map-toggle[aria-expanded="false"] ~ .split .map-pane {
     visibility: hidden; position: absolute; left: 0; right: 0; pointer-events: none;
   }
