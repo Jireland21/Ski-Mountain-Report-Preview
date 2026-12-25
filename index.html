@@ -7,8 +7,8 @@
   <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
   <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=summit3">
-  <script type="module" src="assets/js/app.js?v=verify1"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=drive1">
+  <script type="module" src="assets/js/app.js?v=drive1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -45,11 +45,12 @@
     <div class="field drive">
       <i data-icon="gauge"></i>
       <label for="max-input" class="flabel">Max drive (optional)</label>
-      <input id="max-input" type="number" inputmode="numeric" min="5" step="1" placeholder="Any">
       <div class="units" id="unit-seg" role="group" aria-label="Measure the drive in">
         <button type="button" data-unit="miles"><span class="long">Miles</span><span class="short">mi</span></button>
         <button type="button" data-unit="minutes"><span class="long">Minutes</span><span class="short">min</span></button>
       </div>
+      <select id="drive-options" aria-label="Max drive" ></select>
+      <input id="max-input" type="number" inputmode="numeric" min="5" step="1" placeholder="Any">
     </div>
     <div class="field date">
       <i data-icon="calendar"></i>

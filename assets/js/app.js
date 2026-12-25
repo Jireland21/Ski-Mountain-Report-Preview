@@ -1611,8 +1611,36 @@ function openSearch(home) {
   let unit = state.unit;
   let located = null;
   let request = 0;
+  const limit = $('#max-input');
+  const options = $('#drive-options');
+  const drive = limit.closest('.drive');
+  function updateOptions(custom) {
+    const values = unit === 'minutes' ? [15,30,45,60,75,90,105,120,150,180,210,240] :
+      [5,10,15,20,25,30,40,50,60,75,100,125,150,200];
+    options.replaceChildren(new Option('No limit', ''),
+      ...values.map(n => new Option(n + ' ' + unit, String(n))),
+      new Option('Enter custom ' + unit, 'custom'));
+    options.value = custom || (limit.value && !values.includes(Number(limit.value))) ? 'custom' : limit.value;
+    drive.classList.toggle('custom', options.value === 'custom');
+    limit.required = options.value === 'custom';
+    limit.placeholder = limit.required ? 'Enter ' + unit + ' (5 or more)' : 'Any';
+    limit.setAttribute('aria-label', 'Max drive in ' + unit);
+    options.setAttribute('aria-label', 'Choose max drive in ' + unit);
+  }
+  options.onchange = () => {
+    const custom = options.value === 'custom';
+    limit.value = custom ? '' : options.value;
+    updateOptions(custom);
+    status.textContent = '';
+    if (custom) limit.focus();
+  };
+  limit.oninput = () => {
+    if (!matchMedia('(max-width:899px)').matches) updateOptions(false);
+  };
   function chooseUnit(value) {
+    const custom = drive.classList.contains('custom') && value !== unit;
     unit = value;
+    updateOptions(custom);
     $$('#unit-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === unit)));
   }
   function busy(value) {
@@ -1921,8 +1949,9 @@ function bindControls() {
   $('#edit-trip').onclick = () => openSearch(false);
   // A tap anywhere on a field box goes to its input.
   $$('.field').forEach(f => f.addEventListener('click', e => {
-    if (e.target.closest('button, input')) return;
+    if (e.target.closest('button, input, select')) return;
     const inp = $('input', f);
+    if (inp === $('#max-input') && !inp.offsetWidth) { $('#drive-options').focus(); return; }
     inp.focus();
     if (inp.type === 'date') try { inp.showPicker(); } catch { /* not supported */ }
   }));

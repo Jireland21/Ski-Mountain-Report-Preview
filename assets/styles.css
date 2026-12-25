@@ -937,3 +937,19 @@ body:has(#trip[open]){overflow:hidden}
 #date-input { text-align: left; }
 #date-input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 #date-input::-webkit-datetime-edit { padding: 0; text-align: left; }
+
+#drive-options { display:none }
+@media(max-width:899px){
+  #search .drive {height:auto;grid-template-columns:20px minmax(0,1fr);row-gap:8px;padding:12px}
+  #search .drive .ic {grid-row:1}
+  #search .drive .flabel {grid-row:1;font-size:13px}
+  #search .drive .units, #drive-options, #search .drive input {grid-column:1/-1}
+  #search .drive .units {grid-row:2}
+  #search .drive .units button {flex:1;min-height:40px;font-size:14px}
+  #search .drive .long {display:inline}
+  #search .drive .short {display:none}
+  #drive-options, #search .drive input {display:block;grid-row:3;width:100%;min-width:0;height:44px;background:white;border:1px solid var(--field);border-radius:9px;padding:0 10px;font-size:16px}
+  #search .drive input {grid-row:4;display:none}
+  #search .drive.custom input {display:block}
+  #search .drive input:focus {border-color:var(--teal)}
+}
