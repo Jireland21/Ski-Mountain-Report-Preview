@@ -5,8 +5,8 @@
 
 const METERS_PER_MILE = 1609.344;
 
-async function getJSON(url) {
-  const r = await fetch(url, { headers: { Accept: 'application/json' } });
+async function getJSON(url, signal) {
+  const r = await fetch(url, { headers: { Accept: 'application/json' }, signal });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
@@ -52,15 +52,26 @@ function shortLabel(r) {
 const STATES = { Maine: 'ME', 'New Hampshire': 'NH', Vermont: 'VT', Massachusetts: 'MA', 'Rhode Island': 'RI', Connecticut: 'CT', 'New York': 'NY' };
 function stateAbbr(s) { return STATES[s] || s; }
 
-/** Reverse-geocode coordinates (for "use my location"). */
-export async function reverseGeocode(lat, lon) {
+/**
+ * The town, state and ZIP at a spot, like "Auburn, ME 04210", or null when nothing is known about it.
+ * `towns` (the [label, zip, lat, lon] rows of data/towns.json) supplies a ZIP the lookup leaves out for a town it lists,
+ * and its nearest town stands in, as "Near …", when the lookup can't be reached.
+ */
+export async function reverseGeocode(lat, lon, towns = []) {
+  const near = towns.map(([label, zip, la, lo]) => ({ label, zip, miles: haversineMiles({ lat, lon }, { lat: la, lon: lo }) }))
+    .filter(t => t.miles <= 25).sort((a, b) => a.miles - b.miles);
   try {
-    const params = new URLSearchParams({ format: 'jsonv2', lat: String(lat), lon: String(lon), zoom: '14', addressdetails: '1' });
-    const r = await getJSON(`https://nominatim.openstreetmap.org/reverse?${params}`);
-    return shortLabel(r) || 'My location';
-  } catch {
-    return 'My location';
-  }
+    const params = new URLSearchParams({ format: 'jsonv2', lat: String(lat), lon: String(lon), zoom: '18', addressdetails: '1' });
+    const { address: a = {} } = await getJSON(`https://nominatim.openstreetmap.org/reverse?${params}`, AbortSignal.timeout?.(8000));
+    const town = a.city || a.town || a.village || a.hamlet || a.municipality || a.county;
+    const state = /^US-(\w\w)$/.exec(a['ISO3166-2-lvl4'] || '')?.[1] || stateAbbr(a.state);
+    if (town && state) {
+      const place = `${town}, ${state}`;
+      const zip = /^\d{5}/.exec(a.postcode || '')?.[0] || near.find(t => t.label === `${place} ${t.zip}`)?.zip;
+      return zip ? `${place} ${zip}` : place;
+    }
+  } catch { /* use the nearest town below */ }
+  return near.length ? `Near ${near[0].label}` : null;
 }
 
 /** Straight-line distance in miles. */
@@ -82,21 +93,24 @@ export function estimateDrive(origin, dest) {
 /**
  * Rough straight-line radius, in miles, of a maximum drive (`max` minutes or road miles), for drawing on a map.
  * It scales `max` by the typical ratio of straight-line distance to drive for the resorts near that drive,
- * so it bends to the roads around the starting point but is still only an outline.
+ * so it bends to the roads around the starting point but is still only an outline. It always reaches a little past the
+ * farthest resort within `max`, so none of those sits outside it.
  */
 export function rangeRadiusMiles(origin, resorts, drives, unit, max) {
   if (!origin || max == null) return null;
   const pts = resorts.map(r => {
     const d = drives[r.id];
     const v = d && (unit === 'miles' ? d.miles : d.minutes);
-    return v > 0 ? { v, ratio: haversineMiles(origin, r) / v } : null;
+    const miles = haversineMiles(origin, r);
+    return v > 0 ? { v, miles, ratio: miles / v } : null;
   }).filter(Boolean);
   const near = pts.filter(p => p.v >= max * 0.5 && p.v <= max * 1.5);
   const use = (near.length >= 3 ? near : pts).map(p => p.ratio).sort((a, b) => a - b);
   if (!use.length) return null;
   const mid = use.length >> 1;
   const median = use.length % 2 ? use[mid] : (use[mid - 1] + use[mid]) / 2;
-  return max * median;
+  const farthest = Math.max(0, ...pts.filter(p => p.v <= max).map(p => p.miles));
+  return Math.max(max * median, farthest * 1.03);
 }
 
 const DRIVE_CACHE_MS = 7 * 24 * 3600 * 1000;
@@ -112,7 +126,7 @@ const PACE = 0.83;
  * Returns { [resortId]: { minutes, miles, approx } }.
  */
 export async function driveTimes(origin, resorts) {
-  const key = `drive:v2:${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}:${resorts.map(r => r.id).join(',')}`;
+  const key = `smr-preview:drive:v2:${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}:${resorts.map(r => r.id).join(',')}`;
   try {
     const cached = JSON.parse(localStorage.getItem(key) || 'null');
     if (cached && Date.now() - cached.at < DRIVE_CACHE_MS) return cached.result;

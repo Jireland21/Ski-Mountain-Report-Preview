@@ -140,8 +140,11 @@ export function resolveDay(resort, date, cond, today = todayET(), pulled = today
     // The planned day has passed and the resort still reports it hasn't opened.
     if (date === today && plan.date < today) return notOpen('tbd', null, cond.operatingStatus || '');
   }
+  let ownReopening = null; // our reopening day, where the feed gives none and its report is older than that day
   if (state.tempClosed && date >= today) {
-    const back = feedDate(cond, today);
+    const named = feedDate(cond, today);
+    if (!named && season.opening > (cond.reportDate || today)) ownReopening = season.opening;
+    const back = named || ownReopening;
     if (back ? date < back : date === today) {
       return { status: 'closed', sessions: [], label: date === today ? 'Closed today' : `Closed until ${formatShort(back)}`, note: cond.operatingStatus || '' };
     }
@@ -171,7 +174,7 @@ export function resolveDay(resort, date, cond, today = todayET(), pulled = today
   }
   sessions.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   // Until the resort reports it's open, a tentative opening, or one planned for today or missed, isn't confirmed.
-  const unsure = plan.date && !state.open && (!plan.firm || (state.preSeason && plan.date <= today));
+  const unsure = plan.date && !state.open && (!plan.firm || (state.preSeason && plan.date <= today) || (ownReopening && ownReopening <= today));
   if (unsure) sessions = sessions.map(s => ({ ...s, tentative: true }));
   return { status: 'open', sessions: withDatePrices(resort, date, sessions), label, note: '' };
 }
@@ -374,6 +377,22 @@ export function priceForMode(fullDay, beginner, mode) {
   return { opt: fullDay, kind: 'full', why: !beginner ? 'none' : beginner.price == null ? 'unposted' : 'cheaper' };
 }
 
+/**
+ * The lift hours running at `minutes` past midnight, as { start, end }, or null between or outside sessions.
+ * Sessions that overlap or follow straight on count as one stretch: day skiing to 4 with twilight 3 to 6 ends at 6.
+ */
+export function runningHours(day, minutes) {
+  const at = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const spans = day.sessions.filter(s => s.start && s.end).map(s => ({ start: s.start, end: s.end })).sort((a, b) => at(a.start) - at(b.start));
+  const stretches = [];
+  for (const s of spans) {
+    const last = stretches.at(-1);
+    if (!last || at(s.start) > at(last.end)) stretches.push(s);
+    else if (at(s.end) > at(last.end)) last.end = s.end;
+  }
+  return stretches.find(s => at(s.start) <= minutes && minutes < at(s.end)) || null;
+}
+
 export function hasNight(day) {
   return !!day && day.status === 'open' && day.sessions.some(s => s.night);
 }
@@ -403,17 +422,19 @@ export function trailRatio(cond) {
  * weights: { price, trails, extras } (0–5 each)
  * Price is scaled within the day's candidates (cheapest = 1). Unknown prices score 0 on price.
  * Extras = night skiing (0.5) + a deal or special that day (0.5).
+ * A candidate marked far (a favorite past the drive limit) is scored on the others' price scale, so it never moves them.
  * Days the mountain hasn't confirmed go below every confirmed one, whatever they score.
  */
 export function rankCandidates(candidates, weights = { price: 5, trails: 3, extras: 1 }) {
   const open = candidates.filter(c => c.day.status === 'open');
-  const prices = open.map(c => c.cheapest?.price).filter(p => p != null);
+  const priced = open.filter(c => c.cheapest?.price != null);
+  const prices = (priced.some(c => !c.far) ? priced.filter(c => !c.far) : priced).map(c => c.cheapest.price);
   const min = Math.min(...prices);
   const max = Math.max(...prices);
   const wSum = (weights.price + weights.trails + weights.extras) || 1;
   const scored = open.map(c => {
     const p = c.cheapest?.price;
-    const priceScore = p == null ? 0 : (max === min ? 1 : (max - p) / (max - min));
+    const priceScore = p == null ? 0 : (max === min ? +(p <= min) : (max - p) / (max - min));
     const trailScore = c.ratio ?? 0;
     const extras = (hasNight(c.day) ? 0.5 : 0) + (c.deals.length ? 0.5 : 0);
     const score = (weights.price * priceScore + weights.trails * trailScore + weights.extras * extras) / wSum;

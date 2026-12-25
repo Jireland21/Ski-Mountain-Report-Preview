@@ -3,38 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow"><title>Preview · Ski Mountain Report: Maine &amp; eastern NH</title>
+  <meta name="robots" content="noindex,nofollow">
+  <title>Preview · Ski Mountain Report: Maine &amp; eastern NH</title>
   <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
-  <meta name="theme-color" content="#fcfaf4">
+  <meta name="theme-color" content="#071935">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bc.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=mapbutton2">
-  <script type="module" src="assets/js/app.js?v=firstpin1"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=peak1">
+  <link rel="stylesheet" href="assets/summit.css?v=peak1">
+  <script type="module" src="assets/js/app.js?v=peak1"></script>
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="./">
-      <svg class="logo" viewBox="0 0 44 30" aria-hidden="true"><circle cx="31" cy="7" r="5.5" fill="#f36d3f"/><path d="M1 28 15 7l6 8.5 5-6L43 28Z" fill="#102f40"/><path d="M15 7l3.6 5.3-2.4-1.2-2.3 2.2-1.9-1.8Z" fill="#fcfaf4"/></svg>
-      <span class="brand-name">Ski Report · Preview</span>
+<svg class="logo" viewBox="0 0 60 38" aria-hidden="true"><path fill="currentColor" d="M0 35 23 2h10L10 35zm15 0L38 2h10L25 35zm16 0 13-19 14 19H47l-3-5-3 5z"/></svg><span class="brand-name">Ski Mountain Report</span>
     </a>
     <span class="region"><i data-icon="map"></i>Maine &amp; eastern NH</span>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Explore</button>
       <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Trip Planner</button>
-      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="chat"></i>Guides</button>
+      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="map"></i>Guides</button>
       <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals"><i data-icon="tag"></i>Deals</button>
     </nav>
-    <button class="tool saved" data-saved>☆ Saved</button>
+    <button class="tool saved" data-saved><i data-icon="star"></i>Saved</button>
     <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Data &amp; Sources</button>
   </header>
 
-  <button id="edit-trip" type="button"><i data-icon="search"></i><span id="trip-summary"></span><b>Edit search</b></button>
+  <button id="edit-trip" type="button"><i data-icon="pin"></i><span id="trip-summary"></span><b>Edit search</b></button>
   <p id="origin-status" class="status" role="status"></p>
   <dialog id="trip" aria-labelledby="trip-title">
     <div class="trip-wrap">
     <div class="trip-card">
-    <div class="trip-top"><img src="assets/icon.svg" alt="" width="38">Ski Mountain Report<button type="button" id="cancel-trip">Cancel</button></div>
+    <div class="trip-top"><svg class="logo" viewBox="0 0 60 38" aria-hidden="true"><path fill="currentColor" d="M0 35 23 2h10L10 35zm15 0L38 2h10L25 35zm16 0 13-19 14 19H47l-3-5-3 5z"/></svg><span class="brand-name">Ski Mountain Report</span><small>Preview</small><button type="button" id="cancel-trip">Cancel</button></div>
+    <div class="hero-copy">
+    <p id="coverage"><i data-icon="pin"></i>Maine &amp; Eastern New Hampshire</p>
     <h1 id="trip-title" tabindex="-1">Find your mountain</h1>
-    <p id="coverage">Maine &amp; eastern New Hampshire</p>
+    </div>
   <form id="search" class="search" autocomplete="off">
     <div class="field address">
       <i data-icon="pin"></i>
@@ -45,13 +50,13 @@
     </div>
     <div class="field drive">
       <i data-icon="gauge"></i>
-      <label for="max-input" class="flabel">Max drive (optional)</label>
+      <label for="max-input" class="flabel">Max drive</label>
       <div class="units" id="unit-seg" role="group" aria-label="Measure the drive in">
         <button type="button" data-unit="miles"><span class="long">Miles</span><span class="short">mi</span></button>
         <button type="button" data-unit="minutes"><span class="long">Minutes</span><span class="short">min</span></button>
       </div>
       <select id="drive-options" aria-label="Max drive" ></select>
-      <input id="max-input" type="number" inputmode="numeric" min="5" step="1" placeholder="Any">
+      <input id="max-input" aria-label="Optional maximum drive" type="number" inputmode="numeric" min="5" step="1" placeholder="Any">
     </div>
     <div class="field date">
       <i data-icon="calendar"></i>
@@ -61,7 +66,7 @@
     <p id="trip-error" role="status"></p>
     <button type="button" class="search-btn"><i data-icon="search"></i><span>Search mountains</span></button>
   </form>
-    <button type="button" id="browse">Browse all mountains <span aria-hidden="true">→</span></button>
+    <button type="button" id="browse">Browse all mountains <i data-icon="chev"></i></button>
     </div></div>
   </dialog>
   <dialog class="sheet" id="extras" aria-labelledby="extra-title"></dialog>
@@ -99,6 +104,9 @@
   </main>
 
   <dialog id="detail" class="sheet full" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+  <dialog id="pass" class="lift" aria-labelledby="pass-title"></dialog>
+  <dialog id="pass-detail" class="sheet full" aria-labelledby="pass-detail-title"><div id="pass-detail-body"></div></dialog>
+  <dialog id="review" class="run" aria-labelledby="review-title"></dialog>
   <dialog id="guide" class="sheet full" aria-labelledby="guide-title"><div id="guide-body"></div></dialog>
   <dialog id="options" class="sheet" aria-labelledby="options-title"><div id="options-body"></div></dialog>
   <dialog id="sources" class="sheet" aria-labelledby="sources-title"><div id="sources-body"></div></dialog>
