@@ -1572,6 +1572,7 @@ function renderSources() {
         The date on a mountain is that feed's. The <b>Mountain report</b> link opens the mountain's own report, which can be newer, or its home or Facebook page if it doesn't post one.</p>
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
+      <p><b>Town suggestions</b> use approximate ZIP centers for New England and New York from <a href="https://www.npmjs.com/package/zipcodes">zipcodes 8.0.0</a>, extracted December 25, 2026. Postal names may differ from municipal names. <a href="data/zipcodes-license.txt">License</a></p>
       <p><b>Season pass links</b> (the chain button) show mountains that share a season pass, or whose season passes include free days at each other.
         They're checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}. Day-ticket packs, discounts between mountains and student passes aren't counted.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
@@ -1602,6 +1603,11 @@ function renderSearch() {
 }
 
 // Keep the form separate from committed results until the user applies it.
+let towns = [], refreshTowns;
+fetch('data/towns.json').then(r => r.json()).then(rows => {
+  towns = rows;
+  if (document.activeElement === $('#origin-input')) refreshTowns?.();
+}).catch(() => {}); // Manual search stays available.
 function openSearch(home) {
   const dialog = $('#trip');
   const form = $('#search');
@@ -1666,7 +1672,72 @@ function openSearch(home) {
   dialog.oncancel = e => { e.preventDefault(); if (!home) dismiss(); };
   $('#cancel-trip').onclick = dismiss;
   $$('#unit-seg button').forEach(b => b.onclick = () => chooseUnit(b.dataset.unit));
-  input.oninput = () => { located = null; status.textContent = ''; };
+  const list = $('#town-list');
+  let active = -1;
+  function hideTowns() {
+    active = -1;
+    list.hidden = true;
+    input.setAttribute('aria-expanded','false');
+    input.removeAttribute('aria-activedescendant');
+  }
+  function pickTown(row) {
+    const [label,query,lat,lon] = row;
+    located = query === def.query ? def : {label,query,lat,lon};
+    input.value = label;
+    hideTowns();
+    input.blur();
+  }
+  function suggest() {
+    hideTowns();
+    const normalize = s => s.toLowerCase().replace(/[.,]/g,'').replace(/\s+/g,' ').trim();
+    const term = normalize(input.value);
+    if (!term || located || document.activeElement !== input) return;
+    const matches = towns.filter(([label,zip]) => zip.startsWith(term) || normalize(label).startsWith(term));
+    const seen = new Set();
+    const more = [];
+    const first = matches.filter(row => {
+      const name = row[0].slice(0,-6);
+      if (seen.has(name)) { more.push(row); return false; }
+      seen.add(name);
+      return true;
+    });
+    list.replaceChildren();
+    for (const row of first.concat(more).slice(0,20)) {
+      const option = document.createElement('div');
+      option.id = 'town-' + row[1];
+      option.setAttribute('role','option');
+      option.textContent = row[0];
+      option.onclick = e => { e.stopPropagation(); pickTown(row); };
+      list.append(option);
+    }
+    list.scrollTop = 0;
+    list.hidden = !list.childElementCount;
+    input.setAttribute('aria-expanded',String(!list.hidden));
+  }
+  hideTowns();
+  list.onmousedown = e => e.preventDefault();
+  input.onblur = hideTowns;
+  refreshTowns = suggest;
+  input.oninput = () => { located = null; status.textContent = ''; suggest(); };
+  input.onkeydown = e => {
+    if (e.isComposing) return;
+    if (list.hidden && e.key === 'ArrowDown') suggest();
+    if (list.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); hideTowns(); return; }
+    if (e.key === 'Enter' && active >= 0) {
+      e.preventDefault();
+      list.children[active].click();
+      return;
+    }
+    if (!['ArrowUp','ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    const items = [...list.children];
+    active = e.key === 'ArrowDown' ? (active+1)%items.length : (active<=0 ? items.length-1 : active-1);
+    items.forEach((item,i) => item.setAttribute('aria-selected',String(i===active)));
+    input.setAttribute('aria-activedescendant',items[active].id);
+    items[active].scrollIntoView({block:'nearest'});
+  };
+
   $('#locate-btn').onclick = () => {
     if (!navigator.geolocation) { status.textContent = 'Location unavailable. Enter a ZIP or town.'; return; }
     const id = ++request;
@@ -1710,6 +1781,7 @@ function openSearch(home) {
   }
   $('#browse').onclick = () => apply(def, true);
   async function validateTrip(search) {
+    hideTowns();
     status.textContent = '';
     const q = input.value.trim();
     if (!q) {
@@ -1750,7 +1822,7 @@ function openSearch(home) {
   }
   form.oninput = () => { status.textContent = ''; };
   form.onkeydown = e => {
-    if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
+    if (e.defaultPrevented || e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
     e.preventDefault();
     if (!e.repeat) validateTrip(false);
   };

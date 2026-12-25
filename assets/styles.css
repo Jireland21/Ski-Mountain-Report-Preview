@@ -953,3 +953,7 @@ body:has(#trip[open]){overflow:hidden}
   #search .drive.custom input {display:block}
   #search .drive input:focus {border-color:var(--teal)}
 }
+#search .address {position:relative}
+#town-list {position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:10;background:white;border:1px solid var(--field);border-radius:12px;box-shadow:0 8px 24px #102f4030;max-height:min(230px,35dvh);overflow:auto;overscroll-behavior:contain}
+#town-list [role=option] {padding:12px 14px;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--track)}
+#town-list [role=option]:hover,#town-list [aria-selected=true] {color:var(--teal);background:var(--teal-soft)}
