@@ -14,16 +14,17 @@
   <header class="masthead">
     <a class="brand" href="./">
       <svg class="logo" viewBox="0 0 44 30" aria-hidden="true"><circle cx="31" cy="7" r="5.5" fill="#f36d3f"/><path d="M1 28 15 7l6 8.5 5-6L43 28Z" fill="#102f40"/><path d="M15 7l3.6 5.3-2.4-1.2-2.3 2.2-1.9-1.8Z" fill="#fcfaf4"/></svg>
-      <span class="brand-name">Preview · PR #14</span>
+      <span class="brand-name">Ski Report · Preview</span>
     </a>
     <span class="region"><i data-icon="map"></i>Maine &amp; eastern NH</span>
     <nav class="tabs" role="tablist" aria-label="Views">
-      <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Mountains</button>
-      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Planner</button>
-      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="chat"></i>Reviews</button>
+      <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Explore</button>
+      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Trip Planner</button>
+      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="chat"></i>Guides</button>
       <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals"><i data-icon="tag"></i>Deals</button>
     </nav>
-    <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Sources</button>
+    <button class="tool saved" data-saved>☆ Saved</button>
+    <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Data &amp; Sources</button>
   </header>
 
   <form id="search" class="search" autocomplete="off">
@@ -36,7 +37,7 @@
     <div class="field drive">
       <i data-icon="gauge"></i>
       <label for="max-input" class="flabel">Max drive</label>
-      <input id="max-input" type="number" inputmode="numeric" min="5" step="5" placeholder="Any">
+      <input id="max-input" type="number" inputmode="numeric" min="5" step="1" placeholder="Any">
       <div class="units" id="unit-seg" role="group" aria-label="Measure the drive in">
         <button type="button" data-unit="miles"><span class="long">Miles</span><span class="short">mi</span></button>
         <button type="button" data-unit="minutes"><span class="long">Min</span><span class="short">min</span></button>
@@ -51,15 +52,22 @@
     <p id="origin-status" class="status" role="status"></p>
   </form>
 
+  <div id="quick" aria-label="Quick search"></div>
+  <dialog class="sheet" id="extras" aria-labelledby="extra-title"></dialog>
   <main>
     <section id="tab-mountains" role="tabpanel" aria-labelledby="tab-btn-mountains" data-panel="mountains">
       <nav class="favbar" id="favbar" aria-label="Favorite mountains" hidden></nav>
       <button type="button" id="map-toggle" aria-expanded="false" aria-controls="mountain-map"><i data-icon="map"></i><span>Show map</span></button>
+      <div id="tray" hidden><button data-compare>Compare (<span>0</span>/3)</button><button data-clearcompare>Clear</button></div>
       <div class="split">
         <section class="list-pane" id="list-pane" aria-label="Mountain list"><p class="loading">Loading mountains…</p></section>
         <section id="mountain-map" class="map-pane" aria-label="Map">
           <div id="map" class="map"></div>
           <button type="button" id="set-start" class="map-btn"><i data-icon="target"></i><span>Set start on map</span></button>
+          <button class="map-btn" data-area>Search this area</button>
+          <button class="map-btn" data-recenter aria-label="Recenter map and clear map area" title="Recenter map"><i data-icon="target"></i></button>
+          <button class="map-btn" data-wide>Full map</button>
+          <div id="resize-map"></div>
           <div class="map-legend" id="map-legend"></div>
           <article id="pane-detail" class="detail-pane" hidden></article>
         </section>
