@@ -911,7 +911,6 @@ body:has(#trip[open]){overflow:hidden}
 #browse,#cancel-trip{color:var(--teal);background:none;border:0;font:bold 15px Arial}
 #browse{margin-top:10px;min-height:44px}
 #browse span{font-size:20px;vertical-align:-1px}
-.browse-note{margin:0;color:var(--muted);font-size:12px}
 #edit-trip{flex:none;display:flex;align-items:center;gap:10px;width:100%;padding:11px 24px;color:var(--ink);background:var(--teal-softer);border:0;border-bottom:1px solid var(--line);font-size:14px}
 #edit-trip b{color:var(--teal);white-space:nowrap;border:1px solid var(--field);border-radius:22px;padding:7px 13px;background:white}
 #trip-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
