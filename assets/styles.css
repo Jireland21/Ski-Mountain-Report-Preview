@@ -932,3 +932,8 @@ body:has(#trip[open]){overflow:hidden}
  #search .long{display:none}
  .trip-top{font-size:15px}
 }
+
+/* Mobile Safari centers the native date value separately from the input. */
+#date-input { text-align: left; }
+#date-input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+#date-input::-webkit-datetime-edit { padding: 0; text-align: left; }
