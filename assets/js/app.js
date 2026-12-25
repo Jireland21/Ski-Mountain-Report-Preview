@@ -1,6 +1,6 @@
 import * as S from './schedule.js';
 import { fetchWeather, describeEvent } from './weather.js';
-import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js';
+import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=verify1';
 import { postcard } from './art.js';
 import * as RV from './reviews.js';
 import * as PS from './passes.js';
@@ -1681,26 +1681,53 @@ function openSearch(home) {
     $('#edit-trip').focus({preventScroll:true});
   }
   $('#browse').onclick = () => apply(def, true);
-  form.onsubmit = async e => {
-    e.preventDefault();
+  async function validateTrip(search) {
+    status.textContent = '';
     const q = input.value.trim();
-    if (!q) { status.textContent = 'Enter a starting point or browse all mountains.'; return; }
-    const known = located || (q === originText() || q === state.origin?.query ? state.origin :
-      q === def.query || q === def.label ? def : null);
-    if (known) return apply(known, false);
-    const id = ++request;
-    busy(true);
-    status.textContent = 'Looking up your starting point…';
-    try {
-      const place = await geocode(q);
-      if (id === request) apply({...place, query:q}, false);
-    } catch (err) {
-      if (id !== request) return;
-      busy(false);
-      status.textContent = err.message || 'Try another ZIP or town.';
+    if (!q) {
+      status.textContent = 'Enter a ZIP, town or address.';
       input.focus();
+      return;
     }
+    if (/^[\d\s-]+$/.test(q) && !/^\d{5}$/.test(q)) {
+      status.textContent = 'Enter a five-digit ZIP code, including any leading zero.';
+      input.focus();
+      return;
+    }
+    let origin = located || (q === originText() || q === state.origin?.query ? state.origin :
+      q === def.query || q === def.label ? def : null);
+    if (!origin) {
+      const id = ++request;
+      busy(true);
+      status.textContent = 'Checking your starting point…';
+      try {
+        const place = await geocode(q);
+        if (id !== request) return;
+        origin = {...place, query:q};
+      } catch {
+        if (id !== request) return;
+        busy(false);
+        status.textContent = 'Could not verify this location. Check the ZIP or include the town and state.';
+        input.focus();
+        return;
+      }
+      busy(false);
+    }
+    located = origin;
+    input.value = origin.label || q;
+    status.textContent = '';
+    if (!form.reportValidity()) return;
+    if (search) apply(origin, false);
+    else status.textContent = 'Check the location above, then tap ' + $('.search-btn span').textContent + '.';
+  }
+  form.oninput = () => { status.textContent = ''; };
+  form.onkeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
+    e.preventDefault();
+    if (!e.repeat) validateTrip(false);
   };
+  form.onsubmit = e => { e.preventDefault(); validateTrip(false); };
+  $('.search-btn').onclick = () => validateTrip(true);
   dialog.showModal();
   $('#trip-title').focus({preventScroll:true});
   dialog.scrollTop = 0;
