@@ -7,8 +7,8 @@
   <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
   <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=towns1">
-  <script type="module" src="assets/js/app.js?v=towns1"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=mapclean1">
+  <script type="module" src="assets/js/app.js?v=mapclean1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -74,12 +74,21 @@
         <section class="list-pane" id="list-pane" aria-label="Mountain list"><p class="loading">Loading mountains…</p></section>
         <section id="mountain-map" class="map-pane" aria-label="Map">
           <div id="map" class="map"></div>
-          <button type="button" id="set-start" class="map-btn"><i data-icon="target"></i><span>Set start on map</span></button>
-          <button class="map-btn" data-area>Search this area</button>
-          <button class="map-btn" data-recenter aria-label="Recenter map and clear map area" title="Recenter map"><i data-icon="target"></i></button>
-          <button class="map-btn" data-wide>Full map</button>
+          <div class="map-tools">
+            <button class="tool" data-area>Search this area</button>
+            <button class="tool" data-recenter title="Recenter map and clear area filter">Recenter</button>
+            <button class="tool" id="map-options" aria-haspopup="dialog">Map key &amp; tools</button>
+            <button class="tool" data-wide>Full map</button>
+          </div>
           <div id="resize-map"></div>
-          <div class="map-legend" id="map-legend"></div>
+          <dialog id="map-menu" aria-labelledby="map-title">
+            <form method="dialog"><button class="tool">Close</button></form>
+            <h2 id="map-title" class="serif">Map key &amp; tools</h2>
+            <div id="map-legend"></div>
+            <div id="map-actions">
+              <button type="button" id="set-start" class="tool"><i data-icon="pin"></i><span>Set start on map</span></button>
+            </div>
+          </dialog>
           <article id="pane-detail" class="detail-pane" hidden></article>
         </section>
       </div>

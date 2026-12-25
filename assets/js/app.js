@@ -902,6 +902,8 @@ function renderMap() {
 
 function updateSetStart() {
   const b = $('#set-start');
+  $('#map-options').textContent = state.picking ? 'Cancel' : 'Map key & tools';
+  $('.map-tools').classList.toggle('placing', state.picking);
   b.classList.toggle('active', state.picking);
   $('span', b).textContent = state.picking ? 'Tap the map to set your start' : 'Set start on map';
   $('#map').classList.toggle('picking', state.picking);
@@ -992,8 +994,8 @@ function drawMap(L) {
     // Extra room on the right for the name labels, which sit to the right of each pin, and at the bottom for the legend.
     const narrow = map.getSize().x < 600;
     // Linked mountains also stay clear of the legend. That move isn't animated: Leaflet ignores a new view while one is still zooming.
-    const pad = links ? { paddingBottomRight: [110, $('#map-legend').offsetHeight + 44], animate: false } : { paddingBottomRight: narrow ? [56, 40] : [110, 40] };
-    if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 108], maxZoom: 10, ...pad });
+    const pad = links ? { paddingBottomRight: [110, $('#map-legend').offsetHeight + 44], animate: false } : { paddingBottomRight: narrow ? [32, 36] : [110, 40] };
+    if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], maxZoom: 10, ...pad });
     mapUI.fittedFor = fitKey;
   }
   declutterLabels();
@@ -1981,16 +1983,23 @@ function bindExplore(){
   $('#tab-planner').addEventListener('change',e=>{if(e.target.id==='priority'){priority=e.target.value;renderPlanner();}});
   const pane=$('#mountain-map');
   const allPins=document.createElement('button');
-  allPins.className='map-btn all-pins';
+  allPins.className='tool all-pins';
   allPins.textContent='All pins';
   allPins.onclick=()=>{showAllPins=!showAllPins;allPins.textContent=showAllPins?'Open only':'All pins';renderMap();};
-  pane.append(allPins);
+  const menu = $('#map-menu');
+  $('#map-options').onclick = () => {
+    if (!state.picking) return menu.showModal();
+    state.picking = false;
+    updateSetStart();
+  };
+  $('#map-actions').append(allPins);
+  $('#map-actions').onclick = e => { if (e.target.closest('button')) menu.close(); };
   const handle=$('#resize-map');
   handle.onpointerdown=e=>{
     handle.setPointerCapture(e.pointerId);
     const start=e.clientY,h=pane.offsetHeight;
     handle.onpointermove=ev=>{
-      pane.style.setProperty('--map-height',Math.min(innerHeight*.72,Math.max(180,h+ev.clientY-start))+'px');
+      pane.style.setProperty('--map-height',Math.min(innerHeight*.72,Math.max(280,h+ev.clientY-start))+'px');
       mapUI.map?.invalidateSize();
     };
   };
