@@ -805,6 +805,7 @@ dialog.sheet::backdrop { background: rgba(16, 47, 64, .45); }
   #map-toggle[aria-expanded="true"] { background: white; color: var(--ink); }
   #map-toggle[aria-expanded="true"] .ic { color: var(--teal); }
   #map-toggle[aria-expanded="true"]::after { transform: rotate(225deg); margin-block: 4px 0; }
+  #map-toggle:active { box-shadow: none; transform: translateY(1px); }
   #map-toggle:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
   #map-toggle[aria-expanded="false"] ~ .split .map-pane {
     visibility: hidden; position: absolute; left: 0; right: 0; pointer-events: none;
