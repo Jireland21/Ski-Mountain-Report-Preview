@@ -1976,7 +1976,15 @@ function bindExplore(){
     if('compare' in d){$('#extras').close();compareTrips();}
     if('clearcompare' in d){selected.clear();$('#extras').close();$('#tray').hidden=true;renderList();}
     if('agenda' in d){agenda=!agenda;renderPlanner();}
-    if('recenter' in d && mapUI.map){delete filters.area;mapUI.fittedFor='';renderMountains();}
+    if ('recenter' in d && mapUI.map && state.origin) {
+      const { lat, lon } = state.origin;
+      const map = mapUI.map;
+      map.closePopup();
+      map.stop();
+      map.invalidateSize({ pan: false });
+      map.setView([lat, lon], map.getZoom(), { animate: false });
+      declutterLabels();
+    }
     if('area' in d && mapUI.map){bounds=mapUI.map.getBounds();filters.area=true;renderMountains();}
     if('wide' in d){$('.split').classList.toggle('wide');b.textContent=$('.split').classList.contains('wide')?'Show list':'Full map';mapUI.map?.invalidateSize();}
   });
